@@ -2,3 +2,5 @@
    Utilitários fora de layer para não perderem para os seletores de style.css. */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css";
+
+@keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }

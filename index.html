@@ -22,9 +22,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Roboto:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
-<link rel="stylesheet" href="hero-dist/hero.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="hero-dist/hero.css?v=21">
+<!-- tema para o cliente comparar: ?tema=azul-noite ou ?tema=escuro -->
+<script>(function(){var t=new URLSearchParams(location.search).get("tema");if(t==="azul-noite"||t==="escuro")document.documentElement.dataset.tema=t;})();</script>
 </head>
 <body>
 
@@ -181,37 +183,38 @@
       </li>
     </ol>
 
+    <!-- EVOLUÇÃO: uma linha por prova, ponto de 2025 ligado ao de 2026; eixo com o 1º à direita -->
     <div class="progress-block" data-reveal>
-      <div>
+      <div class="progress-head">
         <h3 data-i18n="races.progress.title">Evolução de colocação, Copa Norte Nordeste</h3>
-        <p class="progress-note" data-i18n="races.progress.note">Quanto mais alto o ponto, melhor a colocação.</p>
+        <div class="dumbbell-legend" aria-hidden="true"><span class="dumbbell-key dumbbell-key--from">2025</span><span class="dumbbell-key dumbbell-key--to">2026</span></div>
       </div>
-      <div class="progress-chart">
-        <div class="progress-line" id="progressLine">
-          <svg class="progress-line-svg" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
-            <polyline class="progress-line-path" points="40,140 144,140 248,140 352,121.7 456,48.3 560,30"></polyline>
-          </svg>
-          <span class="progress-line-dot" style="left:6.67%; top:82.35%;"></span>
-          <span class="progress-line-dot" style="left:24%; top:82.35%;"></span>
-          <span class="progress-line-dot" style="left:41.33%; top:82.35%;"></span>
-          <span class="progress-line-dot" style="left:58.67%; top:71.6%;"></span>
-          <span class="progress-line-dot" style="left:76%; top:28.4%;"></span>
-          <span class="progress-line-dot progress-line-dot--best" style="left:93.33%; top:17.65%;"></span>
-          <span class="progress-line-value" style="left:6.67%; top:82.35%;" data-i18n="races.progress.v1">8º</span>
-          <span class="progress-line-value" style="left:24%; top:82.35%;" data-i18n="races.progress.v2">8º</span>
-          <span class="progress-line-value" style="left:41.33%; top:82.35%;" data-i18n="races.progress.v3">8º</span>
-          <span class="progress-line-value" style="left:58.67%; top:71.6%;" data-i18n="races.progress.v4">7º</span>
-          <span class="progress-line-value" style="left:76%; top:28.4%;" data-i18n="races.progress.v5">3º</span>
-          <span class="progress-line-value progress-line-value--best" style="left:93.33%; top:17.65%;" data-i18n="races.progress.v6">2º</span>
+      <div class="dumbbell" role="img" data-i18n-aria-label="races.progress.aria" aria-label="Copa Norte Nordeste, de 2025 para 2026: Circuito de 8º para 7º, Resistência de 8º para 3º, Contra-relógio de 8º para 2º">
+        <div class="dumbbell-row" style="--from:0.00%; --to:14.29%;">
+          <span class="dumbbell-name" data-i18n="races.progress.circuito">Circuito</span>
+          <div class="dumbbell-track">
+            <span class="dumbbell-bar" aria-hidden="true"></span>
+            <span class="dumbbell-dot dumbbell-dot--from" tabindex="0" data-year="2025"><span class="dumbbell-val" data-i18n="races.progress.v1">8º</span></span>
+            <span class="dumbbell-dot dumbbell-dot--to" tabindex="0" data-year="2026"><span class="dumbbell-val" data-i18n="races.progress.v4">7º</span></span>
+          </div>
         </div>
-        <div class="progress-line-labels">
-          <span data-i18n="races.progress.l1">2025<br>Circuito</span>
-          <span data-i18n="races.progress.l2">2025<br>Resistência</span>
-          <span data-i18n="races.progress.l3">2025<br>Contra-relógio</span>
-          <span data-i18n="races.progress.l4">2026<br>Circuito</span>
-          <span data-i18n="races.progress.l5">2026<br>Resistência</span>
-          <span data-i18n="races.progress.l6">2026<br>Contra-relógio</span>
+        <div class="dumbbell-row" style="--from:0.00%; --to:71.43%;">
+          <span class="dumbbell-name" data-i18n="races.progress.resistencia">Resistência</span>
+          <div class="dumbbell-track">
+            <span class="dumbbell-bar" aria-hidden="true"></span>
+            <span class="dumbbell-dot dumbbell-dot--from" tabindex="0" data-year="2025"><span class="dumbbell-val" data-i18n="races.progress.v2">8º</span></span>
+            <span class="dumbbell-dot dumbbell-dot--to" tabindex="0" data-year="2026"><span class="dumbbell-val" data-i18n="races.progress.v5">3º</span></span>
+          </div>
         </div>
+        <div class="dumbbell-row" style="--from:0.00%; --to:85.71%;">
+          <span class="dumbbell-name" data-i18n="races.progress.crono">Contra-relógio</span>
+          <div class="dumbbell-track">
+            <span class="dumbbell-bar" aria-hidden="true"></span>
+            <span class="dumbbell-dot dumbbell-dot--from" tabindex="0" data-year="2025"><span class="dumbbell-val" data-i18n="races.progress.v3">8º</span></span>
+            <span class="dumbbell-dot dumbbell-dot--to" tabindex="0" data-year="2026"><span class="dumbbell-val" data-i18n="races.progress.v6">2º</span></span>
+          </div>
+        </div>
+        <div class="dumbbell-axis" aria-hidden="true"><span style="left:0.00%">8º</span><span style="left:14.29%">7º</span><span style="left:28.57%">6º</span><span style="left:42.86%">5º</span><span style="left:57.14%">4º</span><span style="left:71.43%">3º</span><span style="left:85.71%">2º</span><span style="left:100.00%">1º</span></div>
       </div>
     </div>
   </section>
@@ -299,10 +302,9 @@
     </div>
     <p class="supporters-subhead supporters-subhead--gold" data-i18n="supporters.goldLabel">Patrocinadores Gold</p>
     <div class="gold-grid" data-reveal>
-      <a href="atletica-nacional.html" class="gold-cell">
+      <div class="gold-cell">
         <img width="300" height="25" decoding="async" src="fotos/apoiador-atletica-nacional.webp" data-i18n-alt="supporters.logo2Alt" alt="Atlética Nacional, apoiadora">
-        <span class="supporter-gold-hint" data-i18n="supporters.goldHint">Conheça</span>
-      </a>
+      </div>
       <div class="gold-cell"><img decoding="async" src="fotos/apoiador-capacete-cia.webp" width="958" height="1004" data-i18n-alt="supporters.logoAlt" alt="Capacete & Cia, apoiador"></div>
     </div>
     <p class="supporters-subhead" data-i18n="supporters.otherLabel">Apoiadores</p>
@@ -404,7 +406,7 @@
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="script.js?v=31"></script>
-<script type="module" src="hero-dist/hero.js?v=15"></script>
+<script src="script.js?v=33"></script>
+<script type="module" src="hero-dist/hero.js?v=21"></script>
 </body>
 </html>
