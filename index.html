@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=55">
-<link rel="stylesheet" href="hero-dist/hero.css?v=21">
+<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="hero-dist/hero.css?v=23">
 <!-- tema para o cliente comparar: ?tema=escuro -->
 <script>(function(){var t=new URLSearchParams(location.search).get("tema");try{t=t||localStorage.getItem("joao-tema")}catch(e){}if(t==="escuro")document.documentElement.dataset.tema=t;})();</script>
 </head>
@@ -331,6 +331,7 @@
 
 </main>
 
+<div id="footer"><!-- o rodapé React (hero-react/) substitui este bloco ao carregar -->
 <footer class="site-footer">
   <div class="footer-main">
     <div class="footer-brand">
@@ -358,6 +359,7 @@
     <p><span data-i18n="footer.madeBy">Desenvolvido por</span> <a href="https://zero8digital.com" target="_blank" rel="noopener">zero8 digital</a></p>
   </div>
 </footer>
+</div>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
@@ -412,6 +414,6 @@
 </button>
 
 <script src="script.js?v=35"></script>
-<script type="module" src="hero-dist/hero.js?v=21"></script>
+<script type="module" src="hero-dist/hero.js?v=23"></script>
 </body>
 </html>

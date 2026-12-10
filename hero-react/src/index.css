@@ -4,3 +4,4 @@
 @import "tailwindcss/utilities.css";
 
 @keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }

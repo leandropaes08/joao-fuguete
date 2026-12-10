@@ -135,7 +135,7 @@ button { font: inherit; color: inherit; }
   .site-header:not(.solid) .header-right { text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 }
 .site-header.solid { background: var(--stone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-.logo { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; }
+.logo { display: inline-flex; min-height: 44px; align-items: center; gap: 0.6rem; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; }
 .logo-mark { height: 24px; flex: none; }
 .logo-mark img { width: auto; height: 100%; }
 /* a marca é branca: no fundo claro fica escura */
@@ -307,7 +307,7 @@ button { font: inherit; color: inherit; }
 .next-race-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .next-race-date { color: var(--ink-soft); }
 .next-race-head h2 { font-size: clamp(36px, 4vw, 64px); line-height: 1; letter-spacing: -0.02em; max-width: 12em; }
-.next-race-link { flex: none; font-size: 1.1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.next-race-link { flex: none; display: inline-block; padding: 8px 0; margin: -8px 0; font-size: 1.1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .countdown-unit { padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
 .countdown-unit span { display: block; font-size: clamp(64px, 8vw, 136px); line-height: 0.85; letter-spacing: -0.025em; font-weight: 500; }
@@ -498,6 +498,8 @@ a.gold-cell:hover .supporter-gold-hint { text-decoration: underline; text-underl
 /* no celular a galeria passa com o dedo e a página rola sozinha: setas sobram */
 @media (max-width: 860px) {
   .gallery-arrows, .back-to-top { display: none; }
+  /* no celular o seletor vai para o vão do topo, entre a logo e o ☰, e não cobre conteúdo */
+  .theme-switch { top: 16px; right: 72px; z-index: 55; flex-direction: row; gap: 6px; padding: 6px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
