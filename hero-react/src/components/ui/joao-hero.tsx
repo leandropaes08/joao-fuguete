@@ -10,6 +10,7 @@ const PHOTO = "fotos/hero.webp";
 declare global {
   interface Window {
     openModal?: (e: MouseEvent) => void;
+    abrirTorcida?: () => void;
     applyLanguage?: (lang: string) => void;
   }
 }
@@ -66,6 +67,13 @@ export const JoaoHero = () => {
             className="btn btn-ghost"
             data-i18n="hero.ctaResults"
             dangerouslySetInnerHTML={{ __html: "Ver resultados" }}
+          />
+          <button
+            type="button"
+            className="btn btn-ghost col-span-2"
+            data-i18n="torcida.btn"
+            onClick={() => window.abrirTorcida?.()}
+            dangerouslySetInnerHTML={{ __html: "Entrar pra torcida" }}
           />
         </div>
 

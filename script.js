@@ -157,6 +157,35 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
 
+// Torcida: arte fixa dos stories. No celular, a folha de compartilhar recebe a imagem e o Instagram oferece Stories;
+// sem essa folha (computador), baixa a imagem.
+const torcidaOverlay = document.getElementById('torcidaOverlay');
+const TORCIDA_ARTE = 'fotos/torcida-story.jpg';
+let torcidaArquivo = null;
+function abrirTorcida() {
+  torcidaOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // busca já ao abrir: no iPhone a folha só abre se o share vier logo depois do toque, sem espera no meio
+  torcidaArquivo ??= fetch(TORCIDA_ARTE).then(r => r.blob())
+    .then(b => new File([b], 'joao-fuguete-torcida.jpg', { type: 'image/jpeg' }));
+}
+function fecharTorcida() {
+  torcidaOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('torcidaClose')?.addEventListener('click', fecharTorcida);
+torcidaOverlay?.addEventListener('click', (e) => { if (e.target === torcidaOverlay) fecharTorcida(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharTorcida(); });
+document.getElementById('torcidaStories')?.addEventListener('click', async () => {
+  try {
+    const f = await torcidaArquivo;
+    if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] });
+    else document.querySelector('.torcida-acoes a[download]').click();
+  } catch (e) {
+    if (e.name !== 'AbortError') document.querySelector('.torcida-acoes a[download]').click();
+  }
+});
+
 // Phone input mask (Brazilian format)
 const telefoneInput = document.getElementById('telefoneInput');
 function formatPhoneBR(value) {
@@ -304,6 +333,12 @@ const translations = {
     'nav.menuLabel': 'Abrir menu',
     'nav.closeLabel': 'Fechar menu',
     'hero.ctaResults': 'Ver resultados',
+    'torcida.btn': 'Entrar pra torcida',
+    'torcida.title': 'Entrar pra torcida',
+    'torcida.sub': 'Poste nos seus stories e marque o João. No celular, toque em postar e escolha Instagram, depois Stories.',
+    'torcida.alt': 'Arte da torcida do João Fuguete para o Troféu Brasil, 13 de dezembro de 2026',
+    'torcida.stories': 'Postar nos stories',
+    'torcida.baixar': 'Baixar imagem',
     'cta.whatsapp': 'Falar no WhatsApp',
     'backToTop.label': 'Voltar ao topo',
 
@@ -498,6 +533,12 @@ const translations = {
     'nav.menuLabel': 'Open menu',
     'nav.closeLabel': 'Close menu',
     'hero.ctaResults': 'See results',
+    'torcida.btn': 'Join the cheer squad',
+    'torcida.title': 'Join the cheer squad',
+    'torcida.sub': 'Post it to your stories and tag João. On your phone, tap post and pick Instagram, then Stories.',
+    'torcida.alt': 'Cheer squad art for João Fuguete at Troféu Brasil, December 13, 2026',
+    'torcida.stories': 'Post to stories',
+    'torcida.baixar': 'Download image',
     'cta.whatsapp': 'Chat on WhatsApp',
     'backToTop.label': 'Back to top',
 
