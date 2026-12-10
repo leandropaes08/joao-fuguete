@@ -4,529 +4,363 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="page.title">João Fuguete, Atleta de Triatlo</title>
-<meta name="description" content="João Fuguete, 14 anos, atleta de triatlo. Acompanhe a trajetória, resultados e provas, e conheça as marcas que apoiam essa jornada.">
+<meta name="description" content="João Fuguete, 14 anos, atleta de triatlo. Resultados, próximas provas e quem apoia o João.">
+<meta name="theme-color" content="#221428">
 
-<link rel="icon" type="image/png" href="fotos/joao-logo-jf.png">
-<link rel="apple-touch-icon" href="fotos/joao-logo-jf.png">
+<link rel="icon" type="image/png" sizes="32x32" href="fotos/favicon-jf-32.png">
+<link rel="apple-touch-icon" href="fotos/favicon-jf-180.png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="João Fuguete, Atleta de Triatlo">
-<meta property="og:description" content="João Fuguete, 14 anos, atleta de triatlo. Acompanhe a trajetória, resultados e provas, e conheça as marcas que apoiam essa jornada.">
-<meta property="og:image" content="fotos/joao-corrida-contraluz.jpeg">
+<meta property="og:description" content="João Fuguete, 14 anos, atleta de triatlo. Resultados, próximas provas e quem apoia o João.">
+<meta property="og:image" content="fotos/hero-ciclismo-1200.webp">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="João Fuguete, Atleta de Triatlo">
-<meta name="twitter:description" content="João Fuguete, 14 anos, atleta de triatlo. Acompanhe a trajetória, resultados e provas, e conheça as marcas que apoiam essa jornada.">
-<meta name="twitter:image" content="fotos/joao-corrida-contraluz.jpeg">
+<meta name="twitter:description" content="João Fuguete, 14 anos, atleta de triatlo. Resultados, próximas provas e quem apoia o João.">
+<meta name="twitter:image" content="fotos/hero-ciclismo-1200.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Roboto:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="hero-dist/hero.css?v=15">
 </head>
 <body>
 
-<div class="glow glow-a" aria-hidden="true"></div>
-<div class="glow glow-b" aria-hidden="true"></div>
+<!-- MENU: transparente sobre o hero, claro depois. No celular: logo à esquerda, ícone de duas linhas à direita -->
+<header class="site-header" id="siteHeader">
+  <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menuPanel" data-i18n-aria-label="nav.menuLabel" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16M4 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <a href="#top" class="logo">
+    <span class="logo-mark"><img src="fotos/logo-jf-branco.png" alt="João Fuguete" width="58" height="24"></span>
+  </a>
+  <nav class="main-nav" aria-label="Seções">
+    <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
+    <a href="#provas" data-i18n="nav.provas">Provas</a>
+    <a href="#trajetoria" data-i18n="nav.trajetoria">Trajetória</a>
+    <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
+    <a href="#apoiadores" data-i18n="nav.apoiadores">Apoiadores</a>
+  </nav>
+  <div class="header-right">
+    <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português (Brasil)">PT</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-label="English (US)">EN</button>
+    </div>
+    <button type="button" class="btn btn-accent header-cta" data-open-modal><span data-i18n="nav.cta">Seja apoiador</span></button>
+  </div>
+</header>
+
+<div class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button type="button" class="menu-backdrop" tabindex="-1" data-close-menu data-i18n-aria-label="nav.closeLabel" aria-label="Fechar menu"></button>
+  <div class="menu-sheet">
+    <div class="menu-sheet-top">
+      <span class="logo"><span class="logo-mark"><img src="fotos/logo-jf-branco.png" alt="João Fuguete" width="58" height="24"></span></span>
+      <button type="button" class="nav-toggle" data-close-menu data-i18n-aria-label="nav.closeLabel" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="menu-links" aria-label="Seções">
+      <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
+      <a href="#provas" data-i18n="nav.provas">Provas</a>
+      <a href="#trajetoria" data-i18n="nav.trajetoria">Trajetória</a>
+      <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
+      <a href="#apoiadores" data-i18n="nav.apoiadores">Apoiadores</a>
+    </nav>
+    <div class="menu-actions">
+      <button type="button" class="btn btn-accent btn-block" data-open-modal data-i18n="hero.ctaLink">Seja um apoiador</button>
+      <a href="https://wa.me/5592991619983" target="_blank" rel="noopener" class="btn btn-line btn-block" data-i18n="cta.whatsapp">Falar no WhatsApp</a>
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português (Brasil)">PT</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-label="English (US)">EN</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- HERO: foto deitada de ponta a ponta, texto embaixo à esquerda sobre o asfalto escuro -->
+  <div id="hero"><!-- o hero React (hero-react/) substitui este bloco ao carregar -->
   <section class="hero">
-    <div class="hero-banner">
-      <img class="hero-banner-photo" src="fotos/hero.webp" data-i18n-alt="hero.photoAlt" alt="João Fuguete comemorando ao cruzar a linha de chegada do Manaus Tri">
-      <div class="hero-banner-overlay"></div>
-
-      <header class="hero-nav" id="siteHeader">
-        <a href="#top" class="logo">
-          <span class="logo-mark"><img src="fotos/joao-logo-jf.png" alt="JF"></span>
-          <span class="logo-text">João Fuguete</span>
-        </a>
-        <nav class="main-nav" id="mainNav">
-          <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
-          <a href="#trajetoria" data-i18n="nav.trajetoria">Trajetória</a>
-          <a href="#provas" data-i18n="nav.provas">Provas</a>
-          <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
-          <a href="#apoiadores" data-i18n="nav.apoiadores">Apoiadores</a>
-        </nav>
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Language / Idioma">
-            <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português (Brasil)"><span class="flag">🇧🇷</span></button>
-            <button type="button" class="lang-btn" data-lang="en" aria-label="English (US)"><span class="flag">🇺🇸</span></button>
-          </div>
-          <button class="btn btn-text-only" data-open-modal data-i18n="nav.cta">Seja apoiador</button>
-          <button class="nav-toggle" id="navToggle" data-i18n-aria-label="nav.menuLabel" aria-label="Abrir menu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </header>
-
-      <span class="hero-banner-arrow" aria-hidden="true">→</span>
-      <div class="hero-banner-frame-v" aria-hidden="true"></div>
-      <div class="hero-banner-frame-h" aria-hidden="true"></div>
-      <div class="hero-banner-corner" aria-hidden="true"></div>
-      <div class="hero-banner-side" data-i18n="hero.side">road to the race</div>
-
-      <div class="hero-banner-content">
-        <h1 class="hero-banner-name" data-i18n="hero.name">João <span>Fuguete</span></h1>
-        <p class="hero-banner-tag" data-i18n="hero.tag">future is now</p>
-        <button class="btn btn-lg btn-text-only" data-open-modal data-i18n="hero.ctaLink">Seja um apoiador</button>
+    <img class="hero-photo" src="fotos/hero.webp" width="854" height="1280" fetchpriority="high" data-i18n-alt="hero.photoAlt" alt="João comemorando ao cruzar a linha de chegada do Manaus Tri">
+    <div class="hero-content">
+      <h1 class="hero-name" data-i18n="hero.name">João <span>Fuguete</span></h1>
+      <p class="hero-tag" data-i18n="hero.tag">future is now</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" data-open-modal><span data-i18n="hero.ctaLink">Seja um apoiador</span></button>
+        <a href="#provas" class="btn btn-ghost" data-i18n="hero.ctaResults">Ver resultados</a>
       </div>
     </div>
+  </section>
+  </div>
 
-    <div class="hero-stats">
-        <div class="stat-card">
-          <strong data-count="19">0</strong>
-          <span data-i18n="stats.races.label">Provas disputadas</span>
-        </div>
-        <div class="stat-card">
-          <strong><span class="stat-plus">+</span><span data-count="7">0</span></strong>
-          <span data-i18n="stats.podiums.label">Pódios conquistados</span>
-        </div>
-        <div class="stat-card">
-          <strong><span class="stat-plus">+</span><span data-count="5">0</span></strong>
-          <span data-i18n="stats.years.label">Anos de treino</span>
-        </div>
-        <div class="stat-card">
-          <strong data-i18n="stats.best.value">1º</strong>
-          <span data-i18n="stats.best.label">Campeão Brasileiro de Duatlo</span>
-        </div>
+  <!-- PRÓXIMA PROVA: título e data à esquerda, contagem à direita (empilha no celular) -->
+  <section class="section next-race" id="proxima">
+    <div class="next-race-head" data-reveal>
+      <h2 data-i18n="hero.inviteTitle">Próximo desafio: Troféu Brasil</h2>
+      <p class="next-race-date" data-i18n="upcoming.card1.date">13 de dezembro de 2026</p>
+      <a class="next-race-link" href="https://www.trofeubrasil.com.br/" target="_blank" rel="noopener">trofeubrasil.com.br</a>
+    </div>
+    <div class="countdown" id="countdown" data-reveal>
+      <div class="countdown-unit"><span id="cd-days">00</span><small data-i18n="countdown.days">Dias</small></div>
+      <div class="countdown-unit"><span id="cd-hours">00</span><small data-i18n="countdown.hours">Horas</small></div>
+      <div class="countdown-unit"><span id="cd-min">00</span><small data-i18n="countdown.min">Min</small></div>
+      <div class="countdown-unit"><span id="cd-sec">00</span><small data-i18n="countdown.sec">Seg</small></div>
     </div>
   </section>
 
-  <!-- APOIADORES -->
-  <section class="supporters" id="apoiadores">
-    <div class="section-head" data-reveal>
-      <h2 data-i18n="supporters.title">Marcas e pessoas que acreditam no João</h2>
+  <!-- DESTAQUE: frase do João e o título brasileiro em palavra gigante -->
+  <section class="feature" id="sobre">
+    <div class="feature-top" data-reveal>
+      <blockquote data-i18n="about.quote">“Eu não compito só contra os <em>outros</em>. Compito contra o <em>João de ontem</em>.”</blockquote>
+      <p data-i18n="trajectory.2025b.desc">Conquista o 1º lugar no Campeonato Brasileiro de Duatlo Sprint, categoria infantil, masculino 12 anos.</p>
     </div>
-
-    <div class="supporters-gold" data-reveal>
-      <span class="supporters-gold-badge" data-i18n="supporters.goldLabel">Patrocinador Gold</span>
-      <a href="atletica-nacional.html" class="supporter-card supporter-card--gold">
-        <img width="280" height="108" decoding="async" src="fotos/apoiador-atletica-nacional.webp" data-i18n-alt="supporters.logo2Alt" alt="Atlética Nacional, apoiadora">
-        <span class="supporter-card--gold-hint" data-i18n="supporters.goldHint">Conheça &#8594;</span>
-      </a>
-    </div>
-
-    <p class="supporters-subhead" data-i18n="supporters.otherLabel">Outros apoiadores</p>
-    <div class="supporters-marquee" data-reveal>
-      <div class="supporters-track">
-        <a href="#" class="supporter-card">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-capacete-cia.webp" data-i18n-alt="supporters.logoAlt" alt="Capacete & Cia, apoiador">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-raphaella-cabral.webp" data-i18n-alt="supporters.logo3Alt" alt="Raphaella Cabral Nutricionista, apoiadora">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-esportes-com-jesus.webp" data-i18n-alt="supporters.logo4Alt" alt="#Esportes com Jesus, apoiador">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-nat-turismo.webp" data-i18n-alt="supporters.logo5Alt" alt="NAT Turismo, apoiador">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card" aria-hidden="true" tabindex="-1">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-capacete-cia.webp" alt="">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card" aria-hidden="true" tabindex="-1">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-raphaella-cabral.webp" alt="">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card" aria-hidden="true" tabindex="-1">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-esportes-com-jesus.webp" alt="">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-        <a href="#" class="supporter-card" aria-hidden="true" tabindex="-1">
-          <img loading="lazy" decoding="async" src="fotos/apoiador-nat-turismo.webp" alt="">
-        </a>
-        <span class="supporter-sep" aria-hidden="true">+</span>
-      </div>
-    </div>
-    <div class="supporters-cta" data-reveal>
-      <p data-i18n="supporters.ctaText">Quer ver a marca da sua empresa aqui também?</p>
-      <button class="btn btn-text-only" data-open-modal data-i18n="supporters.ctaBtn">Quero apoiar</button>
-    </div>
+    <p class="feature-word" data-reveal data-i18n="feature.word">Campeão</p>
   </section>
 
-  <div class="section-divider" aria-hidden="true"></div>
+  <!-- RESULTADOS: lista tipográfica com linhas finas -->
+  <section class="section races" id="provas">
+    <h2 class="list-title" data-reveal data-i18n="races.title">Alguns resultados</h2>
+    <ol class="race-list" data-reveal-group>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card4.place">1º</span>
+        <div class="race-name"><h3 data-i18n="races.card4.title">Brasileiro de Duatlo Sprint 2025</h3></div>
+        <p data-i18n="races.card4.desc">1º lugar, Categoria infantil, masculino 12 anos</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card9.place">8º</span>
+        <div class="race-name"><h3 data-i18n="races.card9.title">Copa Norte Nordeste 2025, Circuito</h3></div>
+        <p data-i18n="races.card9.desc">8º colocado, Categoria infanto-juvenil</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card10.place">8º</span>
+        <div class="race-name"><h3 data-i18n="races.card10.title">Copa Norte Nordeste 2025, Resistência</h3></div>
+        <p data-i18n="races.card10.desc">8º colocado, Categoria infanto-juvenil</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card11.place">8º</span>
+        <div class="race-name"><h3 data-i18n="races.card11.title">Copa Norte Nordeste 2025, Contra-relógio</h3></div>
+        <p data-i18n="races.card11.desc">8º colocado, Categoria infanto-juvenil</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card5.place">51º</span>
+        <div class="race-name"><h3 data-i18n="races.card5.title">Brasileiro de Triatlo Sprint, Etapa 3 (Indaiatuba)</h3></div>
+        <p data-i18n="races.card5.desc">51º geral, Categoria 6</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card6.place">7º</span>
+        <div class="race-name"><h3 data-i18n="races.card6.title">Copa Norte Nordeste 2026, Circuito</h3></div>
+        <p data-i18n="races.card6.desc">7º colocado, Categoria infanto-juvenil</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card7.place">3º</span>
+        <div class="race-name"><h3 data-i18n="races.card7.title">Copa Norte Nordeste 2026, Resistência</h3></div>
+        <p data-i18n="races.card7.desc">3º colocado, Categoria infanto-juvenil</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card8.place">2º</span>
+        <div class="race-name"><h3 data-i18n="races.card8.title">Copa Norte Nordeste 2026, Contra-relógio</h3></div>
+        <p data-i18n="races.card8.desc">2º colocado, Categoria infanto-juvenil</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place race-place--none" aria-hidden="true">–</span>
+        <div class="race-name"><h3 data-i18n="races.card12.title">Jogos Escolares Brasileiros (JEBS) 2026</h3></div>
+        <p data-i18n="races.card12.desc">Participação</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place race-place--none" aria-hidden="true">–</span>
+        <div class="race-name"><h3 data-i18n="races.card13.title">Brasileiro de Triatlo Sprint 2026 (Vitória/ES)</h3></div>
+        <p data-i18n="races.card13.desc">Participação</p>
+      </li>
+      <li class="race-row" data-reveal>
+        <span class="race-place race-place--none" aria-hidden="true">–</span>
+        <div class="race-name"><h3 data-i18n="races.card14.title">Brasileiro de Atletismo 2026</h3></div>
+        <p data-i18n="races.card14.desc">Participação</p>
+      </li>
+    </ol>
 
-  <!-- PROXIMA PROVA -->
-  <section class="next-race">
-    <div class="next-race-inner">
-      <div class="next-race-info">
-        <div class="next-race-badge">
-          <img loading="lazy" decoding="async" src="fotos/jebs-mascote.webp" data-i18n-alt="nextRace.badgeAlt" alt="Jogos Escolares Brasileiros (JEBS)">
-        </div>
-        <div class="avatar-stack" aria-hidden="true">
-          <img loading="lazy" decoding="async" src="fotos/joao-natacao-saida.webp" alt="">
-          <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-curva.webp" alt="">
-          <img loading="lazy" decoding="async" src="fotos/joao-corrida-comemoracao.webp" alt="">
-        </div>
-        <p class="next-race-title" data-i18n="hero.inviteTitle">Próximo desafio: JEBS 2026, Jogos Escolares Brasileiros</p>
-        <p class="next-race-date" id="nextRaceDate" data-i18n="hero.date">Local: Brasília, DF. Período: 11 a 26 de setembro de 2026.</p>
+    <div class="progress-block" data-reveal>
+      <div>
+        <h3 data-i18n="races.progress.title">Evolução de colocação, Copa Norte Nordeste</h3>
+        <p class="progress-note" data-i18n="races.progress.note">Quanto mais alto o ponto, melhor a colocação.</p>
       </div>
-      <div class="countdown" id="countdown">
-        <div class="countdown-unit"><span id="cd-days">00</span><small data-i18n="countdown.days">Dias</small></div>
-        <span class="countdown-sep">:</span>
-        <div class="countdown-unit"><span id="cd-hours">00</span><small data-i18n="countdown.hours">Horas</small></div>
-        <span class="countdown-sep">:</span>
-        <div class="countdown-unit"><span id="cd-min">00</span><small data-i18n="countdown.min">Min</small></div>
-        <span class="countdown-sep">:</span>
-        <div class="countdown-unit"><span id="cd-sec">00</span><small data-i18n="countdown.sec">Seg</small></div>
+      <div class="progress-chart">
+        <div class="progress-line" id="progressLine">
+          <svg class="progress-line-svg" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+            <polyline class="progress-line-path" points="40,140 144,140 248,140 352,121.7 456,48.3 560,30"></polyline>
+          </svg>
+          <span class="progress-line-dot" style="left:6.67%; top:82.35%;"></span>
+          <span class="progress-line-dot" style="left:24%; top:82.35%;"></span>
+          <span class="progress-line-dot" style="left:41.33%; top:82.35%;"></span>
+          <span class="progress-line-dot" style="left:58.67%; top:71.6%;"></span>
+          <span class="progress-line-dot" style="left:76%; top:28.4%;"></span>
+          <span class="progress-line-dot progress-line-dot--best" style="left:93.33%; top:17.65%;"></span>
+          <span class="progress-line-value" style="left:6.67%; top:82.35%;" data-i18n="races.progress.v1">8º</span>
+          <span class="progress-line-value" style="left:24%; top:82.35%;" data-i18n="races.progress.v2">8º</span>
+          <span class="progress-line-value" style="left:41.33%; top:82.35%;" data-i18n="races.progress.v3">8º</span>
+          <span class="progress-line-value" style="left:58.67%; top:71.6%;" data-i18n="races.progress.v4">7º</span>
+          <span class="progress-line-value" style="left:76%; top:28.4%;" data-i18n="races.progress.v5">3º</span>
+          <span class="progress-line-value progress-line-value--best" style="left:93.33%; top:17.65%;" data-i18n="races.progress.v6">2º</span>
+        </div>
+        <div class="progress-line-labels">
+          <span data-i18n="races.progress.l1">2025<br>Circuito</span>
+          <span data-i18n="races.progress.l2">2025<br>Resistência</span>
+          <span data-i18n="races.progress.l3">2025<br>Contra-relógio</span>
+          <span data-i18n="races.progress.l4">2026<br>Circuito</span>
+          <span data-i18n="races.progress.l5">2026<br>Resistência</span>
+          <span data-i18n="races.progress.l6">2026<br>Contra-relógio</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- QUEM É JOÃO -->
-  <section class="about" id="sobre" data-reveal-group>
-    <div class="about-media" data-reveal>
-      <img loading="lazy" decoding="async" src="fotos/joao-natacao-largada.webp" data-i18n-alt="about.photoAlt" alt="João concentrado na largada da natação, cercado por outros atletas">
-    </div>
-    <div class="about-content" data-reveal>
-      <h2 data-i18n="about.title">Quem sou eu</h2>
-      <p data-i18n="about.p1">João tem 14 anos e descobriu o triatlo como forma de superar limites, próprios, não dos outros. Entre treinos de natação, ciclismo e corrida, ele concilia rotina escolar com uma disciplina que muita gente adulta ainda está aprendendo.</p>
-      <p data-i18n="about.p2">Mais do que resultado, o que move o João é a evolução constante. Cada treino é um degrau, cada prova é uma prova de que dá pra ir mais longe.</p>
-      <blockquote data-i18n="about.quote">“Eu não compito só contra os outros. Compito contra o João de ontem.”</blockquote>
-    </div>
-  </section>
-
-  <!-- TRAJETORIA -->
+  <!-- TRAJETÓRIA: anos gigantes no painel escuro, foto em pé fixa ao lado -->
   <section class="trajectory" id="trajetoria">
-    <div class="section-head" data-reveal>
-      <h2 data-i18n="trajectory.title">A caminhada até aqui</h2>
+    <div class="trajectory-list">
+      <h2 class="list-title" data-i18n="trajectory.title">Trajetória</h2>
+      <div class="milestone" data-reveal><span class="milestone-year">2021</span><h3 data-i18n="trajectory.2021.title">Início no ciclismo</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2022</span><h3 data-i18n="trajectory.2022.title">Início na natação</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2023</span><h3 data-i18n="trajectory.2023.title">Início na corrida</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2024</span><h3 data-i18n="trajectory.2024.title">Primeira prova oficial</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2025</span><h3 data-i18n="trajectory.2025.title">Entrada na equipe</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2025</span><h3 data-i18n="trajectory.2025b.title">Campeão Brasileiro de Duatlo</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2026</span><h3 data-i18n="trajectory.2026.title">Jogos Escolares Brasileiros</h3></div>
     </div>
-    <div class="timeline" data-reveal-group>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2021</span>
-          <h3 data-i18n="trajectory.2021.title">Início no ciclismo</h3>
-          <p data-i18n="trajectory.2021.desc">Primeiros treinos de ciclismo.</p>
-        </div>
-      </div>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2022</span>
-          <h3 data-i18n="trajectory.2022.title">Início na natação</h3>
-          <p data-i18n="trajectory.2022.desc">Primeiros treinos de natação.</p>
-        </div>
-      </div>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2023</span>
-          <h3 data-i18n="trajectory.2023.title">Início na corrida</h3>
-          <p data-i18n="trajectory.2023.desc">Primeiros treinos de corrida.</p>
-        </div>
-      </div>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2024</span>
-          <h3 data-i18n="trajectory.2024.title">Primeira prova oficial</h3>
-          <p data-i18n="trajectory.2024.desc">Largada na categoria de base, com foco em aprender o ritmo de transição entre as três modalidades.</p>
-        </div>
-      </div>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2025</span>
-          <h3 data-i18n="trajectory.2025.title">Entrada na equipe</h3>
-          <p data-i18n="trajectory.2025.desc">Passa a treinar com equipe técnica estruturada, evoluindo tempos em todas as modalidades.</p>
-        </div>
-      </div>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2025</span>
-          <h3 data-i18n="trajectory.2025b.title">Campeão Brasileiro de Duatlo</h3>
-          <p data-i18n="trajectory.2025b.desc">Conquista o 1º lugar no Campeonato Brasileiro de Duatlo Sprint, categoria infantil, masculino 12 anos.</p>
-        </div>
-      </div>
-      <div class="timeline-item" data-reveal>
-        <div class="timeline-marker"></div>
-        <div class="timeline-body">
-          <span class="timeline-year">2026</span>
-          <h3 data-i18n="trajectory.2026.title">Jogos JEBS</h3>
-          <p data-i18n="trajectory.2026.desc">Disputa os Jogos JEBS na categoria juvenil, próximo desafio.</p>
-        </div>
-      </div>
+    <div class="trajectory-photo">
+      <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-aceno-1200.webp" srcset="fotos/joao-ciclismo-aceno-1200.webp 1200w, fotos/joao-ciclismo-aceno-2011.webp 2011w" sizes="(max-width: 860px) 100vw, 50vw" width="1200" height="2133" alt="João acenando, de bicicleta, com o sol se pondo atrás">
     </div>
   </section>
 
-  <!-- PRÓXIMAS PROVAS E METAS -->
+  <!-- METAS: duas fotos em pé lado a lado, texto embaixo -->
   <section class="upcoming">
-    <div class="upcoming-content" data-reveal>
-      <h2 data-i18n="upcoming.title">Para onde o apoio se transforma em resultado</h2>
-      <p data-i18n="upcoming.desc">Cada prova é um passo em direção a um objetivo maior: chegar entre os primeiros do país na categoria juvenil e seguir evoluindo rumo às categorias de elite do triatlo nacional.</p>
+    <div class="section split-head" data-reveal>
+      <h2 data-i18n="upcoming.title">O que vem pela frente</h2>
+      <p data-i18n="upcoming.desc">A meta para 2026/2027 é ficar entre os três melhores do Brasil na categoria juvenil.</p>
     </div>
-    <div class="upcoming-list" data-reveal-group>
-      <div class="upcoming-card" data-reveal>
-        <span class="upcoming-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
-        <div>
-          <strong data-i18n="upcoming.card1.title">Circuito Regional de Triatlo</strong>
-          <span data-i18n="upcoming.card1.date">Setembro de 2026, Manaus/AM</span>
-        </div>
+    <div class="goals" data-reveal-group>
+      <div class="goal" data-reveal>
+        <img loading="lazy" decoding="async" src="fotos/joao-natacao-largada.webp" width="901" height="1600" alt="" style="object-position: 50% 30%;">
+        <h3 data-i18n="upcoming.card1.title">Troféu Brasil</h3>
+        <p data-i18n="upcoming.card1.date">13 de dezembro de 2026</p>
       </div>
-      <div class="upcoming-card" data-reveal>
-        <span class="upcoming-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
-        <div>
-          <strong data-i18n="upcoming.card2.title">Jogos Escolares Brasileiros (JEBS) 2026</strong>
-          <span data-i18n="upcoming.card2.date">11 e 26 de setembro de 2026</span>
-        </div>
-      </div>
-      <div class="upcoming-card upcoming-card--goal" data-reveal>
-        <span class="upcoming-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3v18M5 4h11l-2 3.5L16 11H5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-        <div>
-          <strong data-i18n="upcoming.card3.title">Meta 2026/2027</strong>
-          <span data-i18n="upcoming.card3.date">Top 3 nacional na categoria juvenil</span>
-        </div>
+      <div class="goal" data-reveal>
+        <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-curva.webp" width="1064" height="1600" alt="" style="object-position: 55% 40%;">
+        <h3 data-i18n="upcoming.card3.title">Meta 2026/2027</h3>
+        <p data-i18n="upcoming.card3.date">Top 3 nacional na categoria juvenil</p>
+        <button type="button" class="btn btn-accent" data-open-modal data-i18n="supporters.ctaBtn">Quero apoiar</button>
       </div>
     </div>
   </section>
 
-  <!-- PROVAS E RESULTADOS -->
-  <section class="races" id="provas">
-    <div class="section-head" data-reveal>
-      <h2 data-i18n="races.title">Resultados e participações</h2>
-    </div>
-    <div class="races-grid" data-reveal-group>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-corrida-comemoracao.webp" alt="João comemorando após conquistar o título de campeão brasileiro de duatlo">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card4.tag">Duatlo</span>
-          <h3 data-i18n="races.card4.title">Brasileiro de Duatlo Sprint 2025</h3>
-          <p data-i18n="races.card4.desc">1º lugar, Categoria infantil, masculino 12 anos</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-hero-ciclismo.webp" alt="João em posição aerodinâmica no ciclismo">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card9.tag">Ciclismo</span>
-          <h3 data-i18n="races.card9.title">Copa Norte Nordeste 2025, Circuito</h3>
-          <p data-i18n="races.card9.desc">8º colocado, Categoria infanto-juvenil</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-curva.webp" alt="João em curva durante etapa de ciclismo, ladeado por vegetação">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card10.tag">Ciclismo</span>
-          <h3 data-i18n="races.card10.title">Copa Norte Nordeste 2025, Resistência</h3>
-          <p data-i18n="races.card10.desc">8º colocado, Categoria infanto-juvenil</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-faixa.webp" alt="João pedalando em faixa de pedestres durante prova de ciclismo" style="object-position: center 30%;">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card11.tag">Ciclismo</span>
-          <h3 data-i18n="races.card11.title">Copa Norte Nordeste 2025, Contra-relógio</h3>
-          <p data-i18n="races.card11.desc">8º colocado, Categoria infanto-juvenil</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-triatlo-transicao.webp" alt="João saindo da água durante etapa de triatlo" style="object-position: center 25%;">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card5.tag">Natação, Ciclismo, Corrida</span>
-          <h3 data-i18n="races.card5.title">Brasileiro de Triatlo Sprint, Etapa 3 (Indaiatuba)</h3>
-          <p data-i18n="races.card5.desc">51º geral, Categoria 6</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-faixa.webp" alt="João pedalando em faixa de pedestres durante prova de ciclismo" style="object-position: center 30%;">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card6.tag">Ciclismo</span>
-          <h3 data-i18n="races.card6.title">Copa Norte Nordeste 2026, Circuito</h3>
-          <p data-i18n="races.card6.desc">7º colocado, Categoria infanto-juvenil</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-entardecer.webp" alt="João pedalando ao entardecer durante prova de ciclismo">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card7.tag">Ciclismo</span>
-          <h3 data-i18n="races.card7.title">Copa Norte Nordeste 2026, Resistência</h3>
-          <p data-i18n="races.card7.desc">3º colocado, Categoria infanto-juvenil</p>
-        </div>
-      </article>
-      <article class="race-card" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-van.webp" alt="João pedalando ao lado de van de equipe durante prova de ciclismo" style="object-position: center 35%;">
-        <div class="race-card-body">
-          <span class="race-tag" data-i18n="races.card8.tag">Ciclismo</span>
-          <h3 data-i18n="races.card8.title">Copa Norte Nordeste 2026, Contra-relógio</h3>
-          <p data-i18n="races.card8.desc">2º colocado, Categoria infanto-juvenil</p>
-        </div>
-      </article>
-    </div>
 
-    <div class="races-table-wrap" data-reveal>
-      <h3 class="races-table-title" data-i18n="races.table.title">Resumo dos resultados</h3>
-      <table class="races-table">
-        <thead>
-          <tr>
-            <th data-i18n="races.table.prova">Prova</th>
-            <th data-i18n="races.table.modalidade">Modalidade</th>
-            <th data-i18n="races.table.resultado">Resultado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-i18n="races.card4.title">Brasileiro de Duatlo Sprint 2025</td>
-            <td data-i18n="races.card4.tag">Duatlo</td>
-            <td data-i18n="races.card4.desc">1º lugar, Categoria infantil, masculino 12 anos</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card9.title">Copa Norte Nordeste 2025, Circuito</td>
-            <td data-i18n="races.card9.tag">Ciclismo</td>
-            <td data-i18n="races.card9.desc">8º colocado, Categoria infanto-juvenil</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card10.title">Copa Norte Nordeste 2025, Resistência</td>
-            <td data-i18n="races.card10.tag">Ciclismo</td>
-            <td data-i18n="races.card10.desc">8º colocado, Categoria infanto-juvenil</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card11.title">Copa Norte Nordeste 2025, Contra-relógio</td>
-            <td data-i18n="races.card11.tag">Ciclismo</td>
-            <td data-i18n="races.card11.desc">8º colocado, Categoria infanto-juvenil</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card5.title">Brasileiro de Triatlo Sprint, Etapa 3 (Indaiatuba)</td>
-            <td data-i18n="races.card5.tag">Natação, Ciclismo, Corrida</td>
-            <td data-i18n="races.card5.desc">51º geral, Categoria 6</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card6.title">Copa Norte Nordeste 2026, Circuito</td>
-            <td data-i18n="races.card6.tag">Ciclismo</td>
-            <td data-i18n="races.card6.desc">7º colocado, Categoria infanto-juvenil</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card7.title">Copa Norte Nordeste 2026, Resistência</td>
-            <td data-i18n="races.card7.tag">Ciclismo</td>
-            <td data-i18n="races.card7.desc">3º colocado, Categoria infanto-juvenil</td>
-          </tr>
-          <tr>
-            <td data-i18n="races.card8.title">Copa Norte Nordeste 2026, Contra-relógio</td>
-            <td data-i18n="races.card8.tag">Ciclismo</td>
-            <td data-i18n="races.card8.desc">2º colocado, Categoria infanto-juvenil</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="races-progress" data-reveal>
-      <h3 class="races-progress-title" data-i18n="races.progress.title">Evolução de colocação, Copa Norte Nordeste</h3>
-      <div class="progress-line" id="progressLine">
-        <svg class="progress-line-svg" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="progressLineFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--brand)" stop-opacity="0.25"></stop>
-              <stop offset="100%" stop-color="var(--brand)" stop-opacity="0"></stop>
-            </linearGradient>
-          </defs>
-          <polygon class="progress-line-area" points="40,140 144,140 248,140 352,121.7 456,48.3 560,30 560,170 40,170"></polygon>
-          <polyline class="progress-line-path" points="40,140 144,140 248,140 352,121.7 456,48.3 560,30"></polyline>
-        </svg>
-        <span class="progress-line-dot" style="left:6.67%; top:82.35%;"></span>
-        <span class="progress-line-dot" style="left:24%; top:82.35%;"></span>
-        <span class="progress-line-dot" style="left:41.33%; top:82.35%;"></span>
-        <span class="progress-line-dot" style="left:58.67%; top:71.6%;"></span>
-        <span class="progress-line-dot" style="left:76%; top:28.4%;"></span>
-        <span class="progress-line-dot progress-line-dot--best" style="left:93.33%; top:17.65%;"></span>
-        <span class="progress-line-value" style="left:6.67%; top:82.35%;" data-i18n="races.progress.v1">8º</span>
-        <span class="progress-line-value" style="left:24%; top:82.35%;" data-i18n="races.progress.v2">8º</span>
-        <span class="progress-line-value" style="left:41.33%; top:82.35%;" data-i18n="races.progress.v3">8º</span>
-        <span class="progress-line-value" style="left:58.67%; top:71.6%;" data-i18n="races.progress.v4">7º</span>
-        <span class="progress-line-value" style="left:76%; top:28.4%;" data-i18n="races.progress.v5">3º</span>
-        <span class="progress-line-value progress-line-value--best" style="left:93.33%; top:17.65%;" data-i18n="races.progress.v6">2º</span>
-      </div>
-      <div class="progress-line-labels">
-        <span data-i18n="races.progress.l1">2025<br>Circuito</span>
-        <span data-i18n="races.progress.l2">2025<br>Resistência</span>
-        <span data-i18n="races.progress.l3">2025<br>Contra-relógio</span>
-        <span data-i18n="races.progress.l4">2026<br>Circuito</span>
-        <span data-i18n="races.progress.l5">2026<br>Resistência</span>
-        <span data-i18n="races.progress.l6">2026<br>Contra-relógio</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERIA -->
+  <!-- GALERIA: fotos no formato original (altura fixa, largura livre), nada cortado -->
   <section class="gallery" id="galeria">
-    <div class="section-head" data-reveal>
-      <h2 data-i18n="gallery.title">Momentos das provas e treinos</h2>
-    </div>
-    <div class="gallery-slider-wrap" data-reveal>
-      <button class="gallery-nav gallery-nav--prev" aria-label="Foto anterior">&#8249;</button>
-      <div class="gallery-slider" id="gallerySlider">
-        <button class="gallery-item" data-lightbox="fotos/joao-hero-ciclismo.webp"><img loading="lazy" decoding="async" src="fotos/joao-hero-ciclismo.webp" alt="João em posição aerodinâmica no ciclismo"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-triatlo-transicao.webp"><img loading="lazy" decoding="async" src="fotos/joao-triatlo-transicao.webp" alt="João saindo da água durante etapa de triatlo"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-ciclismo-entardecer.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-entardecer.webp" alt="João pedalando ao entardecer durante prova de ciclismo"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-natacao-saida.webp"><img loading="lazy" decoding="async" src="fotos/joao-natacao-saida.webp" alt="João saindo da água"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-corrida-lago.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-lago.webp" alt="João correndo à beira do lago"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-ciclismo-van.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-van.webp" alt="João pedalando ao lado de van de equipe durante prova de ciclismo"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-corrida-contraluz.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-contraluz.webp" alt="João correndo em contraluz"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-natacao-largada.webp"><img loading="lazy" decoding="async" src="fotos/joao-natacao-largada.webp" alt="João concentrado na largada da natação, cercado por outros atletas"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-corrida-comemoracao.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-comemoracao.webp" alt="João comemorando durante prova"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-ciclismo-faixa.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-faixa.webp" alt="João pedalando em faixa de pedestres durante prova de ciclismo"></button>
-        <button class="gallery-item" data-lightbox="fotos/joao-ciclismo-curva.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-curva.webp" alt="João em curva no ciclismo"></button>
+    <div class="section gallery-head" data-reveal>
+      <h2 data-i18n="gallery.title">Provas e treinos</h2>
+      <div class="gallery-arrows">
+        <button type="button" class="gallery-nav gallery-nav--prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="gallery-nav gallery-nav--next" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <button class="gallery-nav gallery-nav--next" aria-label="Próxima foto">&#8250;</button>
+    </div>
+    <div class="gallery-slider" id="gallerySlider" data-reveal>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-ciclismo-grade-2400.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-grade-1200.webp" width="1200" height="1800" alt="João pedalando junto à grade durante prova de ciclismo"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-corrida-contraluz.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-contraluz.webp" width="1600" height="1066" alt="João correndo à beira do lago, contra a luz do fim de tarde"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-corrida-cidade-1024.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-cidade-1024.webp" width="1024" height="1536" alt="João correndo em prova de rua"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/hero-ciclismo-2400.webp"><img loading="lazy" decoding="async" src="fotos/hero-ciclismo-1200.webp" width="1200" height="1800" alt="João pedalando em prova de ciclismo, com o número 18 no capacete"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-triatlo-transicao.webp"><img loading="lazy" decoding="async" src="fotos/joao-triatlo-transicao.webp" width="1064" height="1600" alt="João saindo da água durante etapa de triatlo"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-corrida-comemoracao.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-comemoracao.webp" width="1066" height="1600" alt="João comemorando durante prova"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-natacao-saida.webp"><img loading="lazy" decoding="async" src="fotos/joao-natacao-saida.webp" width="1066" height="1600" alt="João saindo da água"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-corrida-lago.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-lago.webp" width="1070" height="1600" alt="João correndo à beira do lago"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-hero-ciclismo.webp"><img loading="lazy" decoding="async" src="fotos/joao-hero-ciclismo.webp" width="1066" height="1600" alt="João em posição aerodinâmica no ciclismo"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-natacao-largada.webp"><img loading="lazy" decoding="async" src="fotos/joao-natacao-largada.webp" width="901" height="1600" alt="João concentrado na largada da natação, cercado por outros atletas"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-ciclismo-faixa.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-faixa.webp" width="901" height="1600" alt="João pedalando em faixa de pedestres durante prova de ciclismo"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-ciclismo-curva.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-curva.webp" width="1064" height="1600" alt="João em curva no ciclismo"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-ciclismo-van.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-van.webp" width="932" height="1600" alt="João pedalando ao lado de van de equipe durante prova de ciclismo"></button>
     </div>
   </section>
 
-  <!-- REDES SOCIAIS -->
-  <section class="social" data-reveal>
-    <h2 data-i18n="social.title">Siga a jornada em tempo real</h2>
-    <div class="social-links">
-      <a href="https://www.instagram.com/tri.fuguete/" target="_blank" rel="noopener" class="social-link">
-        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-        Instagram
-      </a>
-      <a href="https://www.strava.com/athletes/198053718" target="_blank" rel="noopener" class="social-link">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M13 3 6 14h5l-1 7 7-11h-5l1-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        Strava
-      </a>
+  <!-- NÚMEROS: KPIs para patrocinadores -->
+  <section class="section kpis" id="numeros">
+    <h2 class="list-title" data-reveal data-i18n="kpis.title">Números</h2>
+    <div class="kpi-grid" data-reveal>
+      <div class="kpi"><span class="kpi-num" data-count="1">0</span><p data-i18n="kpis.k1">Título brasileiro</p></div>
+      <div class="kpi"><span class="kpi-num" data-count="3">0</span><p data-i18n="kpis.k2">Pódios</p></div>
+      <div class="kpi"><span class="kpi-num" data-count="3">0</span><p data-i18n="kpis.k3">Provas nacionais em 2026</p></div>
+      <div class="kpi"><span class="kpi-num" data-count="5">0</span><p data-i18n="kpis.k4">Anos no esporte</p></div>
     </div>
   </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta" data-reveal>
-    <h2 data-i18n="cta.title">Deseja ser um apoiador?</h2>
-    <p data-i18n="cta.desc">Apoiar o João é investir em disciplina, superação e numa história que está apenas começando. Visibilidade da sua marca ao lado de valores que qualquer comunidade quer ver de perto.</p>
-    <button class="btn btn-lg btn-text-only" data-open-modal data-i18n="cta.btn">Quero apoiar →</button>
+  <!-- APOIADORES: patrocinador Gold numa linha, demais em grade com linhas finas -->
+  <section class="section supporters" id="apoiadores">
+    <div class="split-head" data-reveal>
+      <h2 data-i18n="supporters.title">Quem apoia o João</h2>
+    </div>
+    <p class="supporters-subhead supporters-subhead--gold" data-i18n="supporters.goldLabel">Patrocinadores Gold</p>
+    <div class="gold-grid" data-reveal>
+      <a href="atletica-nacional.html" class="gold-cell">
+        <img width="300" height="25" decoding="async" src="fotos/apoiador-atletica-nacional.webp" data-i18n-alt="supporters.logo2Alt" alt="Atlética Nacional, apoiadora">
+        <span class="supporter-gold-hint" data-i18n="supporters.goldHint">Conheça</span>
+      </a>
+      <div class="gold-cell"><img decoding="async" src="fotos/apoiador-capacete-cia.webp" width="958" height="1004" data-i18n-alt="supporters.logoAlt" alt="Capacete & Cia, apoiador"></div>
+    </div>
+    <p class="supporters-subhead" data-i18n="supporters.otherLabel">Apoiadores</p>
+    <div class="supporters-grid" data-reveal>
+      <div class="supporter-cell"><img loading="lazy" decoding="async" src="fotos/apoiador-raphaella-cabral.webp" data-i18n-alt="supporters.logo3Alt" alt="Raphaella Cabral Nutricionista, apoiadora"></div>
+      <div class="supporter-cell"><img loading="lazy" decoding="async" src="fotos/apoiador-esportes-com-jesus.webp" data-i18n-alt="supporters.logo4Alt" alt="#Esportes com Jesus, apoiador"></div>
+      <div class="supporter-cell"><img loading="lazy" decoding="async" src="fotos/apoiador-nat-turismo.webp" data-i18n-alt="supporters.logo5Alt" alt="NAT Turismo, apoiador"></div>
+      <div class="supporter-cell"><img loading="lazy" decoding="async" src="fotos/apoiador-freire-oftalmologia.webp" data-i18n-alt="supporters.logo6Alt" alt="Freire Oftalmologia, apoiadora"></div>
+      <div class="supporter-cell"><img loading="lazy" decoding="async" src="fotos/apoiador-impolut.webp" data-i18n-alt="supporters.logo7Alt" alt="Impolut, apoiadora"></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL: texto à esquerda, foto em pé inteira à direita -->
+  <section class="cta">
+    <div class="cta-text" data-reveal>
+      <h2 data-i18n="cta.title">Quer apoiar o João?</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" data-open-modal data-i18n="cta.btn">Quero apoiar</button>
+        <a href="https://wa.me/5592991619983" target="_blank" rel="noopener" class="btn btn-line" data-i18n="cta.whatsapp">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <img class="cta-photo" loading="lazy" decoding="async" src="fotos/joao-triatlo-transicao.webp" width="1064" height="1600" alt="João saindo da água durante etapa de triatlo">
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="footer-main">
     <div class="footer-brand">
-      <span class="logo-mark"><img loading="lazy" decoding="async" src="fotos/joao-logo-jf.png" alt="JF"></span>
-      <span class="logo-text">João Fuguete</span>
+      <span class="logo"><span class="logo-mark"><img src="fotos/logo-jf-branco.png" alt="João Fuguete" width="58" height="24"></span></span>
+      <p data-i18n="social.title">Treinos e provas no Instagram e no Strava</p>
+      <a class="footer-whats" href="https://wa.me/5592991619983" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp</a>
     </div>
-    <nav class="footer-nav">
+    <div class="footer-col">
+      <span class="footer-col-title" data-i18n="footer.navLabel">Navegue</span>
       <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
-      <a href="#trajetoria" data-i18n="nav.trajetoria">Trajetória</a>
       <a href="#provas" data-i18n="nav.provas">Provas</a>
+      <a href="#trajetoria" data-i18n="nav.trajetoria">Trajetória</a>
       <a href="#galeria" data-i18n="nav.galeria">Galeria</a>
       <a href="#apoiadores" data-i18n="nav.apoiadores">Apoiadores</a>
-    </nav>
-    <div class="footer-contact">
-      <span data-i18n="footer.contactLabel">Contato do responsável</span>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title" data-i18n="footer.followLabel">Acompanhe</span>
+      <a href="https://www.instagram.com/tri.fuguete/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.strava.com/athletes/198053718" target="_blank" rel="noopener">Strava</a>
       <a href="https://wa.me/5592991619983" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp</a>
     </div>
   </div>
-  <p class="footer-note" data-i18n="footer.note">Todo contato de apoio é intermediado pelo responsável do atleta.</p>
-  <p class="footer-credit">Desenvolvido por <a href="https://instagram.com/leandropaes_" target="_blank" rel="noopener">@leandropaes_</a></p>
+  <div class="footer-legal">
+    <p data-i18n="footer.note">Todo contato de apoio é intermediado pelo responsável do atleta.</p>
+    <p><span data-i18n="footer.madeBy">Desenvolvido por</span> <a href="https://zero8digital.com" target="_blank" rel="noopener">zero8 digital</a></p>
+  </div>
 </footer>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" data-i18n-aria-label="modal.closeLabel" aria-label="Fechar">&times;</button>
+    <button type="button" class="modal-close" id="modalClose" data-i18n-aria-label="modal.closeLabel" aria-label="Fechar">&times;</button>
     <h3 id="modalTitle" data-i18n="modal.title">Seja um apoiador do João</h3>
     <p class="modal-sub" data-i18n="modal.sub">Preencha os dados abaixo e o responsável pelo atleta entrará em contato.</p>
     <form id="supportForm">
@@ -557,19 +391,20 @@
       <label><span data-i18n="modal.labelMensagem">Mensagem</span>
         <textarea name="mensagem" rows="3" data-i18n-placeholder="modal.placeholderMensagem" placeholder="O que gostaria de oferecer: patrocínio financeiro, equipamento, inscrição em provas..."></textarea>
       </label>
-      <button type="submit" class="btn btn-accent btn-lg" data-i18n="modal.submitBtn">Enviar mensagem</button>
+      <button type="submit" class="btn btn-accent" data-i18n="modal.submitBtn">Enviar mensagem</button>
       <p class="form-note" data-i18n="modal.formNote">Como João tem 14 anos, todo contato de apoio é intermediado por seu responsável.</p>
     </form>
     <div class="form-success" id="formSuccess">
-      <p data-i18n="modal.successMsg">Mensagem enviada! O responsável do João vai entrar em contato em breve.</p>
+      <p data-i18n="modal.successMsg">Mensagem enviada. O responsável do João vai entrar em contato.</p>
     </div>
   </div>
 </div>
 
-<button class="back-to-top" id="backToTop" data-i18n-aria-label="backToTop.label" aria-label="Voltar ao topo">
-  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<button type="button" class="back-to-top" id="backToTop" data-i18n-aria-label="backToTop.label" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=31"></script>
+<script type="module" src="hero-dist/hero.js?v=15"></script>
 </body>
 </html>

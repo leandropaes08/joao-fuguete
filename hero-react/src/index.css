@@ -1,0 +1,4 @@
+/* Sem preflight: o resto do site já tem o próprio reset em style.css.
+   Utilitários fora de layer para não perderem para os seletores de style.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";

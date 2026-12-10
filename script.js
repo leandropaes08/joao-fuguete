@@ -10,33 +10,6 @@ themeToggle?.addEventListener('click', () => {
 });
 applyTheme(localStorage.getItem('joao-theme') || 'dark');
 
-// Hero parallax fade: text drifts up and fades as the hero scrolls out of view
-const heroBanner = document.querySelector('.hero-banner');
-const heroContent = document.querySelector('.hero-banner-content');
-const heroSide = document.querySelector('.hero-banner-side');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let heroTicking = false;
-function updateHeroParallax() {
-  heroTicking = false;
-  if (!heroBanner) return;
-  const progress = Math.min(Math.max(window.scrollY / heroBanner.offsetHeight, 0), 1);
-  const opacity = Math.max(1 - progress * 1.3, 0);
-  if (heroContent) {
-    heroContent.style.transform = `translateY(${-progress * 36}px)`;
-    heroContent.style.opacity = opacity;
-  }
-  if (heroSide) heroSide.style.opacity = opacity;
-}
-if (!prefersReducedMotion) {
-  window.addEventListener('scroll', () => {
-    if (!heroTicking) {
-      heroTicking = true;
-      requestAnimationFrame(updateHeroParallax);
-    }
-  }, { passive: true });
-  updateHeroParallax();
-}
-
 // Back to top button
 const backToTop = document.getElementById('backToTop');
 function onBackToTopScroll() {
@@ -48,10 +21,11 @@ backToTop?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Floating header, appears with blur once the page scrolls past the hero
+// Cabeçalho transparente sobre o hero, sólido depois dele
 const siteHeader = document.getElementById('siteHeader');
+const heroSection = document.getElementById('hero');
 function onHeaderScroll() {
-  siteHeader?.classList.toggle('scrolled', window.scrollY > 60);
+  siteHeader?.classList.toggle('solid', window.scrollY > (heroSection ? heroSection.offsetHeight - 80 : 24));
 }
 window.addEventListener('scroll', onHeaderScroll, { passive: true });
 onHeaderScroll();
@@ -72,38 +46,36 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
 document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
 
-// Mobile nav toggle
+// Menu do celular (igual España): painel desce do topo, trava a rolagem, fecha no Esc, no fundo ou num link
 const navToggle = document.getElementById('navToggle');
-const mainNav = document.getElementById('mainNav');
-navToggle?.addEventListener('click', () => {
-  mainNav.classList.toggle('open');
-  navToggle.classList.toggle('active');
+const menuPanel = document.getElementById('menuPanel');
+function setMenu(open) {
+  if (!menuPanel) return;
+  menuPanel.hidden = !open;
+  navToggle?.setAttribute('aria-expanded', String(open));
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+}
+navToggle?.addEventListener('click', () => setMenu(true));
+menuPanel?.querySelectorAll('[data-close-menu], .menu-links a, [data-open-modal]').forEach(el => {
+  el.addEventListener('click', () => setMenu(false));
 });
-mainNav?.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    navToggle?.classList.remove('active');
-  });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuPanel && !menuPanel.hidden) setMenu(false);
 });
 
-// Supporters marquee: clicking a logo pauses the autoscroll on it (click again to resume).
-// A swipe also ends in a click on release, so skip the toggle if the swipe actually
-// scrolled the strip (compared via scrollLeft, which only a real drag changes).
-const supportersMarquee = document.querySelector('.supporters-marquee');
-let supportersScrollAtDown = 0;
-supportersMarquee?.addEventListener('pointerdown', () => {
-  supportersScrollAtDown = supportersMarquee.scrollLeft;
-});
-supportersMarquee?.querySelectorAll('.supporter-card').forEach(card => {
-  card.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (Math.abs(supportersMarquee.scrollLeft - supportersScrollAtDown) > 2) return;
-    supportersMarquee.classList.toggle('is-paused');
+// Acende no menu a seção que está na tela
+const navLinks = document.querySelectorAll('.main-nav a, .menu-links a');
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === `#${entry.target.id}`));
   });
-});
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(el => sectionObserver.observe(el));
 
 // Countdown to next race
-const NEXT_RACE = new Date('2026-09-11T08:00:00');
+// horário da largada ainda não informado: conta até o início do dia
+const NEXT_RACE = new Date('2026-12-13T00:00:00');
 function updateCountdown() {
   const now = new Date();
   let diff = NEXT_RACE - now;
@@ -328,20 +300,22 @@ const translations = {
     'nav.apoiadores': 'Apoiadores',
     'nav.cta': 'Seja apoiador',
     'nav.menuLabel': 'Abrir menu',
+    'nav.closeLabel': 'Fechar menu',
+    'hero.ctaResults': 'Ver resultados',
+    'cta.whatsapp': 'Falar no WhatsApp',
     'backToTop.label': 'Voltar ao topo',
 
-    'hero.greeting': 'Olá, eu sou <span class="wave">👋</span>',
     'hero.name': 'João <span>Fuguete</span>',
     'hero.tag': 'future is now',
     'hero.side': 'road to the race',
     'hero.videoText': 'Acompanhe a jornada de perto,<br>treino a treino.',
     'hero.videoLink': 'Ver trajetória',
-    'hero.inviteTitle': 'Próximo desafio: JEBS 2026, Jogos Escolares Brasileiros',
+    'hero.inviteTitle': 'Próximo desafio: Troféu Brasil',
     'hero.inviteStatLabel': 'Provas disputadas',
     'hero.subtitle': 'Atleta de triatlo, {{age}} anos, determinação, disciplina e paixão pelo esporte, treino a treino, prova a prova.',
     'hero.ctaLink': 'Seja um apoiador',
-    'hero.date': 'Local: Brasília, DF. Período: 11 a 26 de setembro de 2026.',
-    'hero.photoAlt': 'João Fuguete comemorando ao cruzar a linha de chegada do Manaus Tri',
+    'hero.date': 'Domingo, 13 de dezembro de 2026.',
+    'hero.photoAlt': 'João comemorando ao cruzar a linha de chegada do Manaus Tri',
     'hero.inviteStatPhotoAlt': 'João correndo à beira do lago durante prova',
     'nextRace.badgeAlt': 'Jogos Escolares Brasileiros (JEBS)',
 
@@ -360,11 +334,16 @@ const translations = {
     'about.photoAlt': 'João comemorando durante prova de corrida, com número de peito 170',
     'about.title': 'Quem sou eu',
     'about.p1': 'João tem {{age}} anos e descobriu o triatlo como forma de superar limites, próprios, não dos outros. Entre treinos de natação, ciclismo e corrida, ele concilia rotina escolar com uma disciplina que muita gente adulta ainda está aprendendo.',
-    'about.p2': 'Mais do que resultado, o que move o João é a evolução constante. Cada treino é um degrau, cada prova é uma prova de que dá pra ir mais longe.',
-    'about.quote': '“Eu não compito só contra os outros. Compito contra o João de ontem.”',
+    'about.p2': 'Na Copa Norte Nordeste de 2025 ele terminou em 8º nas três provas. Em 2026 voltou e fez 7º, 3º e 2º.',
+    'about.quote': '“Eu não compito só contra os <em>outros</em>. Compito contra o <em>João de ontem</em>.”',
+    'intro.a': 'João tem {{age}} anos e treina',
+    'intro.b': 'natação,',
+    'intro.c': 'ciclismo e',
+    'intro.d': 'corrida, sem deixar a escola de lado.',
+    'feature.word': 'Campeão',
 
     'trajectory.eyebrow': 'Trajetória',
-    'trajectory.title': 'A caminhada até aqui',
+    'trajectory.title': 'Trajetória',
     'trajectory.2021.title': 'Início no ciclismo',
     'trajectory.2021.desc': 'Primeiros treinos de ciclismo.',
     'trajectory.2022.title': 'Início na natação',
@@ -372,55 +351,60 @@ const translations = {
     'trajectory.2023.title': 'Início na corrida',
     'trajectory.2023.desc': 'Primeiros treinos de corrida.',
     'trajectory.2024.title': 'Primeira prova oficial',
-    'trajectory.2024.desc': 'Largada na categoria de base, com foco em aprender o ritmo de transição entre as três modalidades.',
+    'trajectory.2024.desc': 'Largou na categoria de base para aprender as transições entre natação, ciclismo e corrida.',
     'trajectory.2025.title': 'Entrada na equipe',
-    'trajectory.2025.desc': 'Passa a treinar com equipe técnica estruturada, evoluindo tempos em todas as modalidades.',
+    'trajectory.2025.desc': 'Começou a treinar com uma equipe técnica e baixou os tempos nas três modalidades.',
     'trajectory.2025b.title': 'Campeão Brasileiro de Duatlo',
     'trajectory.2025b.desc': 'Conquista o 1º lugar no Campeonato Brasileiro de Duatlo Sprint, categoria infantil, masculino 12 anos.',
-    'trajectory.2026.title': 'Jogos JEBS',
-    'trajectory.2026.desc': 'Disputa os Jogos JEBS na categoria juvenil, próximo desafio.',
+    'trajectory.2026.title': 'Jogos Escolares Brasileiros',
+    'trajectory.2026.desc': 'JEBS, categoria juvenil, em Brasília, em setembro.',
 
     'upcoming.eyebrow': 'Próximas provas e metas',
-    'upcoming.title': 'Para onde o apoio se transforma em resultado',
-    'upcoming.desc': 'Cada prova é um passo em direção a um objetivo maior: chegar entre os primeiros do país na categoria juvenil e seguir evoluindo rumo às categorias de elite do triatlo nacional.',
-    'upcoming.card1.title': 'Circuito Regional de Triatlo',
-    'upcoming.card1.date': 'Setembro de 2026, Manaus/AM',
-    'upcoming.card2.title': 'Jogos Escolares Brasileiros (JEBS) 2026',
-    'upcoming.card2.date': '11 e 26 de setembro de 2026',
+    'upcoming.title': 'O que vem pela frente',
+    'upcoming.desc': 'A meta para 2026/2027 é ficar entre os três melhores do Brasil na categoria juvenil.',
+    'upcoming.card1.title': 'Troféu Brasil',
+    'upcoming.card1.date': '13 de dezembro de 2026',
     'upcoming.card3.title': 'Meta 2026/2027',
     'upcoming.card3.date': 'Top 3 nacional na categoria juvenil',
 
     'races.eyebrow': 'Provas',
-    'races.title': 'Resultados e participações',
-    'races.card4.tag': 'Duatlo',
+    'races.title': 'Alguns resultados',
     'races.card4.title': 'Brasileiro de Duatlo Sprint 2025',
     'races.card4.desc': '1º lugar, Categoria infantil, masculino 12 anos',
-    'races.card5.tag': 'Natação, Ciclismo, Corrida',
     'races.card5.title': 'Brasileiro de Triatlo Sprint, Etapa 3 (Indaiatuba)',
     'races.card5.desc': '51º geral, Categoria 6',
-    'races.card6.tag': 'Ciclismo',
     'races.card6.title': 'Copa Norte Nordeste 2026, Circuito',
     'races.card6.desc': '7º colocado, Categoria infanto-juvenil',
-    'races.card7.tag': 'Ciclismo',
     'races.card7.title': 'Copa Norte Nordeste 2026, Resistência',
     'races.card7.desc': '3º colocado, Categoria infanto-juvenil',
-    'races.card8.tag': 'Ciclismo',
     'races.card8.title': 'Copa Norte Nordeste 2026, Contra-relógio',
     'races.card8.desc': '2º colocado, Categoria infanto-juvenil',
-    'races.card9.tag': 'Ciclismo',
     'races.card9.title': 'Copa Norte Nordeste 2025, Circuito',
     'races.card9.desc': '8º colocado, Categoria infanto-juvenil',
-    'races.card10.tag': 'Ciclismo',
     'races.card10.title': 'Copa Norte Nordeste 2025, Resistência',
     'races.card10.desc': '8º colocado, Categoria infanto-juvenil',
-    'races.card11.tag': 'Ciclismo',
     'races.card11.title': 'Copa Norte Nordeste 2025, Contra-relógio',
     'races.card11.desc': '8º colocado, Categoria infanto-juvenil',
+    'races.card12.title': 'Jogos Escolares Brasileiros (JEBS) 2026',
+    'races.card12.desc': 'Participação',
+    'races.card13.title': 'Brasileiro de Triatlo Sprint 2026 (Vitória/ES)',
+    'races.card13.desc': 'Participação',
+    'races.card14.title': 'Brasileiro de Atletismo 2026',
+    'races.card14.desc': 'Participação',
+    'races.card4.place': '1º',
+    'races.card5.place': '51º',
+    'races.card6.place': '7º',
+    'races.card7.place': '3º',
+    'races.card8.place': '2º',
+    'races.card9.place': '8º',
+    'races.card10.place': '8º',
+    'races.card11.place': '8º',
     'races.table.title': 'Resumo dos resultados',
     'races.table.prova': 'Prova',
     'races.table.modalidade': 'Modalidade',
     'races.table.resultado': 'Resultado',
     'races.progress.title': 'Evolução de colocação, Copa Norte Nordeste',
+    'races.progress.note': 'Quanto mais alto o ponto, melhor a colocação.',
     'races.progress.v1': '8º',
     'races.progress.v2': '8º',
     'races.progress.v3': '8º',
@@ -435,31 +419,38 @@ const translations = {
     'races.progress.l6': '2026<br>Contra-relógio',
 
     'gallery.eyebrow': 'Galeria',
-    'gallery.title': 'Momentos das provas e treinos',
+    'gallery.title': 'Provas e treinos',
 
     'social.eyebrow': 'Acompanhe o João',
-    'social.title': 'Siga a jornada em tempo real',
+    'social.title': 'Treinos e provas no Instagram e no Strava',
 
     'supporters.eyebrow': 'Apoiadores',
-    'supporters.title': 'Marcas e pessoas que acreditam no João',
-    'supporters.goldLabel': 'Patrocinador Gold',
-    'supporters.goldHint': 'Conheça &#8594;',
-    'supporters.otherLabel': 'Outros apoiadores',
+    'kpis.title': 'Números',
+    'kpis.k1': 'Título brasileiro',
+    'kpis.k2': 'Pódios',
+    'kpis.k3': 'Provas nacionais em 2026',
+    'kpis.k4': 'Anos no esporte',
+    'supporters.title': 'Quem apoia o João',
+    'supporters.goldLabel': 'Patrocinadores Gold',
+    'supporters.goldHint': 'Conheça',
+    'supporters.otherLabel': 'Apoiadores',
     'supporters.logoAlt': 'Capacete & Cia, apoiador',
     'supporters.logo2Alt': 'Atlética Nacional, apoiadora',
     'supporters.logo3Alt': 'Raphaella Cabral Nutricionista, apoiadora',
     'supporters.logo4Alt': '#Esportes com Jesus, apoiador',
     'supporters.logo5Alt': 'NAT Turismo, apoiador',
+    'supporters.logo6Alt': 'Freire Oftalmologia, apoiadora',
+    'supporters.logo7Alt': 'Impolut, apoiadora',
     'supporters.ctaText': 'Quer ver a marca da sua empresa aqui também?',
     'supporters.ctaBtn': 'Quero apoiar',
 
-    'cta.title': 'Deseja ser um apoiador?',
-    'cta.desc': 'Apoiar o João é investir em disciplina, superação e numa história que está apenas começando. Visibilidade da sua marca ao lado de valores que qualquer comunidade quer ver de perto.',
-    'cta.btn': 'Quero apoiar →',
-
-    'footer.contactLabel': 'Contato do responsável',
+    'cta.title': 'Quer apoiar o João?',
+    'cta.btn': 'Quero apoiar',
     'footer.whatsapp': 'WhatsApp',
     'footer.note': 'Todo contato de apoio é intermediado pelo responsável do atleta.',
+    'footer.navLabel': 'Navegue',
+    'footer.madeBy': 'Desenvolvido por',
+    'footer.followLabel': 'Acompanhe',
 
     'modal.closeLabel': 'Fechar',
     'modal.title': 'Seja um apoiador do João',
@@ -475,7 +466,7 @@ const translations = {
     'modal.placeholderMensagem': 'O que gostaria de oferecer: patrocínio financeiro, equipamento, inscrição em provas...',
     'modal.submitBtn': 'Enviar mensagem',
     'modal.formNote': 'Como João tem {{age}} anos, todo contato de apoio é intermediado por seu responsável.',
-    'modal.successMsg': 'Mensagem enviada! O responsável do João vai entrar em contato em breve.',
+    'modal.successMsg': 'Mensagem enviada. O responsável do João vai entrar em contato.',
   },
   en: {
     'page.title': 'João Fuguete, Triathlon Athlete',
@@ -486,20 +477,22 @@ const translations = {
     'nav.apoiadores': 'Supporters',
     'nav.cta': 'Become a supporter',
     'nav.menuLabel': 'Open menu',
+    'nav.closeLabel': 'Close menu',
+    'hero.ctaResults': 'See results',
+    'cta.whatsapp': 'Chat on WhatsApp',
     'backToTop.label': 'Back to top',
 
-    'hero.greeting': 'Hey, I am <span class="wave">👋</span>',
     'hero.name': 'João <span>Fuguete</span>',
     'hero.tag': 'future is now',
     'hero.side': 'road to the race',
     'hero.videoText': 'Follow the journey up close,<br>workout by workout.',
     'hero.videoLink': 'See the journey',
-    'hero.inviteTitle': 'Next challenge: JEBS 2026, Brazilian School Games',
+    'hero.inviteTitle': 'Next challenge: Troféu Brasil',
     'hero.inviteStatLabel': 'Races completed',
     'hero.subtitle': 'Triathlon athlete, {{age}} years old, determination, discipline and passion for the sport, workout by workout, race by race.',
     'hero.ctaLink': 'Become a supporter',
-    'hero.date': 'Location: Brasília, DF. Dates: September 11 to 26, 2026.',
-    'hero.photoAlt': 'João Fuguete celebrating as he crosses the finish line at Manaus Tri',
+    'hero.date': 'Sunday, December 13, 2026.',
+    'hero.photoAlt': 'João celebrating as he crosses the Manaus Tri finish line',
     'hero.inviteStatPhotoAlt': 'João running along the lake during a race',
     'nextRace.badgeAlt': 'Brazilian School Games (JEBS)',
 
@@ -518,11 +511,16 @@ const translations = {
     'about.photoAlt': 'João celebrating during a running race, wearing bib number 170',
     'about.title': 'Who I am',
     'about.p1': "João is {{age}} years old and found in triathlon a way to push his own limits, not anyone else's. Between swimming, cycling and running sessions, he balances a full school routine with a discipline many adults are still trying to learn.",
-    'about.p2': "More than results, what drives João is constant progress. Every workout is a step forward, every race proof that he can go further.",
-    'about.quote': '"I don\'t just compete against others. I compete against yesterday\'s João."',
+    'about.p2': 'At the 2025 North-Northeast Cup he finished 8th in all three races. In 2026 he came back and placed 7th, 3rd and 2nd.',
+    'about.quote': '“I don\'t just compete against <em>others</em>. I compete against <em>yesterday\'s João</em>.”',
+    'intro.a': 'João is {{age}} and trains',
+    'intro.b': 'swimming,',
+    'intro.c': 'cycling and',
+    'intro.d': 'running, without letting school slip.',
+    'feature.word': 'Champion',
 
     'trajectory.eyebrow': 'Journey',
-    'trajectory.title': 'The road so far',
+    'trajectory.title': 'Journey',
     'trajectory.2021.title': 'Started cycling',
     'trajectory.2021.desc': 'First cycling training sessions.',
     'trajectory.2022.title': 'Started swimming',
@@ -530,55 +528,60 @@ const translations = {
     'trajectory.2023.title': 'Started running',
     'trajectory.2023.desc': 'First running training sessions.',
     'trajectory.2024.title': 'First official race',
-    'trajectory.2024.desc': 'Toed the line in the youth category, focused on learning the transition rhythm between the three disciplines.',
+    'trajectory.2024.desc': 'Raced in the youth category to learn the transitions between swim, bike and run.',
     'trajectory.2025.title': 'Joined the team',
-    'trajectory.2025.desc': 'Began training with a structured coaching team, improving times across all three disciplines.',
+    'trajectory.2025.desc': 'Started training with a coaching team and cut his times in all three disciplines.',
     'trajectory.2025b.title': 'Brazilian Duathlon Champion',
     'trajectory.2025b.desc': 'Won 1st place at the Brazilian Sprint Duathlon Championship, youth category, boys 12 years old.',
-    'trajectory.2026.title': 'JEBS Games',
-    'trajectory.2026.desc': 'Competed at the JEBS Games in the youth category, next challenge.',
+    'trajectory.2026.title': 'Brazilian School Games',
+    'trajectory.2026.desc': 'JEBS, youth category, in Brasília, in September.',
 
     'upcoming.eyebrow': 'Upcoming races and goals',
-    'upcoming.title': 'Where support turns into results',
-    'upcoming.desc': "Every race is a step toward a bigger goal: finishing among the best in the country in the youth category, and continuing to progress toward the elite categories of national triathlon.",
-    'upcoming.card1.title': 'Regional Triathlon Circuit',
-    'upcoming.card1.date': 'September 2026, Manaus, Brazil',
-    'upcoming.card2.title': 'Brazilian School Games (JEBS) 2026',
-    'upcoming.card2.date': 'September 11 and 26, 2026',
+    'upcoming.title': "What's next",
+    'upcoming.desc': 'The 2026/2027 goal is a top 3 national finish in the youth category.',
+    'upcoming.card1.title': 'Troféu Brasil',
+    'upcoming.card1.date': 'December 13, 2026',
     'upcoming.card3.title': '2026/2027 Goal',
     'upcoming.card3.date': 'Top 3 nationally in the youth category',
 
     'races.eyebrow': 'Races',
-    'races.title': 'Results and race history',
-    'races.card4.tag': 'Duathlon',
+    'races.title': 'Some results',
     'races.card4.title': '2025 Brazilian Sprint Duathlon',
     'races.card4.desc': '1st place, Youth category, boys 12',
-    'races.card5.tag': 'Swim, Bike, Run',
     'races.card5.title': 'Brazilian Sprint Triathlon, Stage 3 (Indaiatuba)',
     'races.card5.desc': '51st overall, Category 6',
-    'races.card6.tag': 'Bike',
     'races.card6.title': '2026 North-Northeast Cup, Circuit',
     'races.card6.desc': '7th place, Youth category',
-    'races.card7.tag': 'Bike',
     'races.card7.title': '2026 North-Northeast Cup, Endurance',
     'races.card7.desc': '3rd place, Youth category',
-    'races.card8.tag': 'Bike',
     'races.card8.title': '2026 North-Northeast Cup, Time Trial',
     'races.card8.desc': '2nd place, Youth category',
-    'races.card9.tag': 'Bike',
     'races.card9.title': '2025 North-Northeast Cup, Circuit',
     'races.card9.desc': '8th place, Youth category',
-    'races.card10.tag': 'Bike',
     'races.card10.title': '2025 North-Northeast Cup, Endurance',
     'races.card10.desc': '8th place, Youth category',
-    'races.card11.tag': 'Bike',
     'races.card11.title': '2025 North-Northeast Cup, Time Trial',
     'races.card11.desc': '8th place, Youth category',
+    'races.card12.title': '2026 Brazilian School Games (JEBS)',
+    'races.card12.desc': 'Competed',
+    'races.card13.title': '2026 Brazilian Sprint Triathlon (Vitória/ES)',
+    'races.card13.desc': 'Competed',
+    'races.card14.title': '2026 Brazilian Athletics Championship',
+    'races.card14.desc': 'Competed',
+    'races.card4.place': '1st',
+    'races.card5.place': '51st',
+    'races.card6.place': '7th',
+    'races.card7.place': '3rd',
+    'races.card8.place': '2nd',
+    'races.card9.place': '8th',
+    'races.card10.place': '8th',
+    'races.card11.place': '8th',
     'races.table.title': 'Results summary',
     'races.table.prova': 'Race',
     'races.table.modalidade': 'Discipline',
     'races.table.resultado': 'Result',
     'races.progress.title': 'Placement progress, North-Northeast Cup',
+    'races.progress.note': 'The higher the dot, the better the placement.',
     'races.progress.v1': '8th',
     'races.progress.v2': '8th',
     'races.progress.v3': '8th',
@@ -593,31 +596,38 @@ const translations = {
     'races.progress.l6': '2026<br>Time Trial',
 
     'gallery.eyebrow': 'Gallery',
-    'gallery.title': 'Moments from races and training',
+    'gallery.title': 'Races and training',
 
     'social.eyebrow': 'Follow João',
-    'social.title': 'Follow the journey in real time',
+    'social.title': 'Training and races on Instagram and Strava',
 
     'supporters.eyebrow': 'Supporters',
-    'supporters.title': 'Brands and people who believe in João',
-    'supporters.goldLabel': 'Gold Sponsor',
-    'supporters.goldHint': 'Learn more &#8594;',
-    'supporters.otherLabel': 'Other supporters',
+    'kpis.title': 'Numbers',
+    'kpis.k1': 'Brazilian title',
+    'kpis.k2': 'Podiums',
+    'kpis.k3': 'National races in 2026',
+    'kpis.k4': 'Years in the sport',
+    'supporters.title': 'Who backs João',
+    'supporters.goldLabel': 'Gold Sponsors',
+    'supporters.goldHint': 'Learn more',
+    'supporters.otherLabel': 'Supporters',
     'supporters.logoAlt': 'Capacete & Cia, supporter',
     'supporters.logo2Alt': 'Atlética Nacional, supporter',
     'supporters.logo3Alt': 'Raphaella Cabral Nutricionista, supporter',
     'supporters.logo4Alt': '#Esportes com Jesus, supporter',
     'supporters.logo5Alt': 'NAT Turismo, supporter',
+    'supporters.logo6Alt': 'Freire Oftalmologia, supporter',
+    'supporters.logo7Alt': 'Impolut, supporter',
     'supporters.ctaText': 'Want to see your brand here too?',
     'supporters.ctaBtn': 'I want to support',
 
-    'cta.title': 'Want to become a supporter?',
-    'cta.desc': "Supporting João means investing in discipline, perseverance and a story that's just getting started. Your brand's visibility alongside values any community wants to see up close.",
-    'cta.btn': 'I want to support →',
-
-    'footer.contactLabel': "Guardian's contact",
+    'cta.title': 'Want to back João?',
+    'cta.btn': 'I want to support',
     'footer.whatsapp': 'WhatsApp',
     'footer.note': "All sponsorship contact is handled through the athlete's legal guardian.",
+    'footer.navLabel': 'Explore',
+    'footer.madeBy': 'Built by',
+    'footer.followLabel': 'Follow',
 
     'modal.closeLabel': 'Close',
     'modal.title': 'Become a supporter of João',
@@ -633,7 +643,7 @@ const translations = {
     'modal.placeholderMensagem': 'What you would like to offer: financial sponsorship, equipment, race entry fees...',
     'modal.submitBtn': 'Send message',
     'modal.formNote': "As João is {{age}} years old, all sponsorship contact is handled through his legal guardian.",
-    'modal.successMsg': "Message sent! João's guardian will get in touch soon.",
+    'modal.successMsg': "Message sent. João's guardian will get in touch.",
   },
 };
 
