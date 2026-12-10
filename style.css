@@ -49,7 +49,7 @@
 :root[data-tema="escuro"] .site-header.solid .logo-mark img, :root[data-tema="escuro"] .menu-sheet .logo-mark img { filter: none; }
 /* logos de apoiadores viram brancos sobre o fundo escuro, como em vitrine de marcas de app */
 /* o da NAT Turismo tem fundo laranja próprio: fica com as cores originais */
-:root[data-tema="escuro"] .gold-cell img, :root[data-tema="escuro"] .supporter-cell img:not([src*="nat-turismo"]) { filter: brightness(0) invert(1); }
+:root[data-tema="escuro"] .gold-cell img, :root[data-tema="escuro"] .supporter-cell img:not([src*="nat-turismo"]):not([src*="yeshua"]) { filter: brightness(0) invert(1); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -341,7 +341,7 @@ button { font: inherit; color: inherit; }
 a.gold-cell:hover .supporter-gold-hint { text-decoration: underline; text-underline-offset: 4px; }
 .supporters-subhead--gold { margin-top: 0; }
 .supporters-subhead { margin: 48px 0 0; font-size: 1.05rem; font-weight: 500; }
-.supporters-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+.supporters-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
 .supporter-cell { display: flex; align-items: center; justify-content: center; height: 176px; padding: 24px; }
 .supporter-cell img { max-width: 100%; max-height: 96px; object-fit: contain; }
 

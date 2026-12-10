@@ -160,7 +160,7 @@ document.addEventListener('keydown', (e) => {
 // Torcida: arte fixa dos stories. No celular, a folha de compartilhar recebe a imagem e o Instagram oferece Stories;
 // sem essa folha (computador), baixa a imagem.
 const torcidaOverlay = document.getElementById('torcidaOverlay');
-const TORCIDA_ARTE = 'fotos/torcida-story.jpg';
+const TORCIDA_ARTE = 'fotos/torcida-story.jpg?v=2';
 let torcidaArquivo = null;
 function abrirTorcida() {
   torcidaOverlay.classList.add('open');
@@ -497,6 +497,7 @@ const translations = {
     'supporters.logo5Alt': 'NAT Turismo, apoiador',
     'supporters.logo6Alt': 'Freire Oftalmologia, apoiadora',
     'supporters.logo7Alt': 'Impolut, apoiadora',
+    'supporters.logo8Alt': 'Yeshua Hortifruti, apoiadora',
     'supporters.ctaText': 'Quer ver a marca da sua empresa aqui também?',
     'supporters.ctaBtn': 'Quero apoiar',
 
@@ -697,6 +698,7 @@ const translations = {
     'supporters.logo5Alt': 'NAT Turismo, supporter',
     'supporters.logo6Alt': 'Freire Oftalmologia, supporter',
     'supporters.logo7Alt': 'Impolut, supporter',
+    'supporters.logo8Alt': 'Yeshua Hortifruti, supporter',
     'supporters.ctaText': 'Want to see your brand here too?',
     'supporters.ctaBtn': 'I want to support',
 
