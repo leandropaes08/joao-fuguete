@@ -166,8 +166,10 @@ function abrirTorcida() {
   torcidaOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
   // busca já ao abrir: no iPhone a folha só abre se o share vier logo depois do toque, sem espera no meio
+  // arquivo vazio nunca vai para o compartilhar: falha aqui e a próxima abertura busca de novo
   torcidaArquivo ??= fetch(TORCIDA_ARTE).then(r => r.blob())
-    .then(b => new File([b], 'joao-fuguete-torcida.jpg', { type: 'image/jpeg' }));
+    .then(b => { if (!b.size) throw new Error('arte vazia'); return new File([b], 'joao-fuguete-torcida.jpg', { type: 'image/jpeg' }); })
+    .catch(e => { torcidaArquivo = null; throw e; });
 }
 function fecharTorcida() {
   torcidaOverlay.classList.remove('open');
