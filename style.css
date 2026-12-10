@@ -28,6 +28,12 @@
   --font: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
 }
 
+/* TEMPORÁRIO: seletor de cor flutuante na borda direita, para o cliente comparar */
+.theme-switch { position: fixed; right: 8px; top: 50%; z-index: 45; display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.92); box-shadow: 0 2px 12px rgba(0,0,0,0.18); transform: translateY(-50%); }
+.theme-switch button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--sw); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+.theme-switch button::before { content: ""; position: absolute; inset: -8px; }
+.theme-switch button { position: relative; }
+.theme-switch button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sw); }
 /* ============ TEMAS PARA O CLIENTE ESCOLHER (?tema=azul-noite / ?tema=escuro) ============ */
 :root[data-tema="azul-noite"] {
   --ink: #0b1630; --accent: #0b1630; --accent-pressed: #1a2747;
@@ -37,10 +43,11 @@
 }
 /* escuro no padrão de apps profissionais: fundo quase preto neutro, texto claro cheio, linhas sutis, botão principal claro */
 :root[data-tema="escuro"] {
-  --stone: #121214; --paper: #0c0c0e; --dark: #070708;
-  --ink: #f4f4f5; --on-dark: #f4f4f5; --on-accent: #070708;
+  /* tons de app (iOS/Material): camadas entre #18 e #2a, nada de preto puro */
+  --stone: #2a2a2e; --paper: #222225; --dark: #18181b;
+  --ink: #f4f4f5; --on-dark: #f4f4f5; --on-accent: #18181b;
   --accent: #f4f4f5; --accent-pressed: #dcdce0;
-  --line: rgba(255,255,255,0.09); --line-strong: rgba(255,255,255,0.3); --line-dark: rgba(255,255,255,0.12);
+  --line: rgba(255,255,255,0.1); --line-strong: rgba(255,255,255,0.3); --line-dark: rgba(255,255,255,0.12);
   --tint: rgba(255,255,255,0.08); --tint-hover: rgba(255,255,255,0.14);
   --chart-from: #8f86c9; --on-dark-hover: #dcdce0;
   color-scheme: dark;

@@ -23,10 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=54">
 <link rel="stylesheet" href="hero-dist/hero.css?v=21">
 <!-- tema para o cliente comparar: ?tema=azul-noite ou ?tema=escuro -->
-<script>(function(){var t=new URLSearchParams(location.search).get("tema");if(t==="azul-noite"||t==="escuro")document.documentElement.dataset.tema=t;})();</script>
+<script>(function(){var t=new URLSearchParams(location.search).get("tema");try{t=t||localStorage.getItem("joao-tema")}catch(e){}if(t==="azul-noite"||t==="escuro")document.documentElement.dataset.tema=t;})();</script>
 </head>
 <body>
 
@@ -402,11 +402,17 @@
   </div>
 </div>
 
+<!-- TEMPORÁRIO: seletor de cor para o cliente escolher; sai quando ele decidir -->
+<div class="theme-switch" role="group" aria-label="Cor do site">
+  <button type="button" data-tema-opcao="" aria-label="Roxo" style="--sw:#221428"></button>
+  <button type="button" data-tema-opcao="azul-noite" aria-label="Azul-noite" style="--sw:#0b1630"></button>
+  <button type="button" data-tema-opcao="escuro" aria-label="Escuro" style="--sw:#2a2a2e"></button>
+</div>
 <button type="button" class="back-to-top" id="backToTop" data-i18n-aria-label="backToTop.label" aria-label="Voltar ao topo">
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="script.js?v=33"></script>
+<script src="script.js?v=34"></script>
 <script type="module" src="hero-dist/hero.js?v=21"></script>
 </body>
 </html>

@@ -117,6 +117,19 @@ const statObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 statEls.forEach(el => statObserver.observe(el));
 
+// TEMPORÁRIO: seletor de cor para o cliente escolher (roxo, azul-noite, escuro)
+const themeButtons = document.querySelectorAll('[data-tema-opcao]');
+function setTema(t) {
+  if (t) document.documentElement.dataset.tema = t; else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem('joao-tema', t); } catch (e) {}
+  const url = new URL(location.href);
+  if (t) url.searchParams.set('tema', t); else url.searchParams.delete('tema');
+  history.replaceState(null, '', url);
+  themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.temaOpcao === t)));
+}
+themeButtons.forEach(b => b.addEventListener('click', () => setTema(b.dataset.temaOpcao)));
+themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.temaOpcao === (document.documentElement.dataset.tema || ''))));
+
 // Modal
 const modalOverlay = document.getElementById('modalOverlay');
 const modalClose = document.getElementById('modalClose');
