@@ -314,7 +314,6 @@ section[id] { scroll-margin-top: 176px; }
     <a class="js-assunto" data-assunto="bicicletas adulto" href="#" target="_blank" rel="noopener">Bicicletas adulto</a>
     <a class="js-assunto" data-assunto="a oficina de bike" href="#" target="_blank" rel="noopener">Oficina de bike</a>
     <a class="promo js-assunto" data-assunto="as promoções de fim de ano" href="#" target="_blank" rel="noopener">Promoções</a>
-    <a href="#loja-fisica" data-fechar>Endereço</a>
     <a href="index.html#apoiadores">Voltar para o João</a>
   </nav>
   <div class="menu-acoes">
@@ -359,61 +358,6 @@ section[id] { scroll-margin-top: 176px; }
     </div></div></div>
   </section>
 
-  <div class="miolo beneficios">
-    <div class="beneficio">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>
-      <div><strong>Atendimento no WhatsApp</strong><span>(92) 98492-1033</span></div>
-    </div>
-    <div class="beneficio">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
-      <div><strong>Loja física em Manaus</strong><span>Av. Boulevard, 365</span></div>
-    </div>
-    <div class="beneficio">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.3-.6-.6-2.3 2.3-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <div><strong>Oficina de bike</strong><span>Na própria loja</span></div>
-    </div>
-  </div>
-
-  <section class="miolo secao" id="destaques">
-    <div class="secao-titulo"><h2>Destaques da semana</h2></div>
-    <div class="vitrine" id="vitrine"></div>
-    <div class="vitrine-mais"><a class="btn btn-borda js-assunto" data-assunto="os produtos da loja" href="#" target="_blank" rel="noopener">Ver mais produtos no WhatsApp</a></div>
-  </section>
-
-  <section class="miolo secao" id="categorias">
-    <div class="secao-titulo"><h2>Compre por categoria</h2></div>
-    <div class="cats-foto">
-      <a class="cat-foto js-assunto" data-assunto="capacetes" href="#" target="_blank" rel="noopener">
-        <img loading="lazy" src="fotos/cat-capacetes.webp" width="640" height="800" alt="">
-        <strong>Capacetes</strong><span>Compre agora ›</span>
-      </a>
-      <a class="cat-foto js-assunto" data-assunto="bicicletas" href="#" target="_blank" rel="noopener">
-        <img loading="lazy" src="fotos/cat-bicicletas.webp" width="640" height="800" alt="">
-        <strong>Bicicletas</strong><span>Compre agora ›</span>
-      </a>
-      <a class="cat-foto js-assunto" data-assunto="a oficina de bike" href="#" target="_blank" rel="noopener">
-        <img loading="lazy" src="fotos/cat-loja.webp" width="640" height="800" alt="">
-        <strong>Oficina de bike</strong><span>Agende pelo WhatsApp ›</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="miolo secao" id="loja-fisica">
-    <div class="loja-fisica">
-      <img loading="lazy" src="fotos/capacete-loja-1600.webp" srcset="fotos/capacete-loja-960.webp 960w, fotos/capacete-loja-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 55vw" alt="Fachada da loja Capacete & Cia">
-      <div class="loja-fisica-texto">
-        <h2>Onde fica</h2>
-        <dl>
-          <div><dt>Endereço</dt><dd id="enderecoTexto"></dd></div>
-          <div><dt>WhatsApp</dt><dd><a class="js-whats" href="#" target="_blank" rel="noopener" id="telefoneTexto"></a></dd></div>
-        </dl>
-        <div class="botoes">
-          <a class="btn btn-vermelho js-mapa" href="#" target="_blank" rel="noopener">Como chegar</a>
-          <a class="btn btn-borda js-whats" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="rodape">
@@ -437,56 +381,10 @@ const LOJA = {
   mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Capacete & Cia, Av. Boulevard, 365, Nossa Senhora das Graças, Manaus, AM, 69053-350'),
   texto: 'Olá! Vi a Capacete & Cia no site do João Fuguete.',
 };
-// vitrine: produto sem foto não aparece (entra quando a foto chegar em fotos/)
-const PRODUTOS = [
-  { marca: 'MET', nome: 'Capacete aero', foto: 'fotos/produto-capacete-met-aero.webp', assunto: 'o capacete aero MET', descricao: 'Capacete aerodinâmico para contrarrelógio e triathlon.' },
-  { marca: 'Continental', nome: 'Pneu para speed', foto: null, assunto: 'o pneu Continental para speed' },
-  { marca: 'Shimano', nome: 'Sapatilha RC5', foto: null, assunto: 'a sapatilha Shimano RC5' },
-];
 const ICONE = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
 
 const waTexto = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
 const sobre = assunto => waTexto(`Olá! Vi a Capacete & Cia no site do João Fuguete e quero saber sobre ${assunto}.`);
-
-// vitrine: com menos de 3 produtos com foto, o primeiro vira "produto em destaque" grande (grade com 1 ou 2 cartões fica com cara de página vazia)
-const vitrine = document.getElementById('vitrine');
-const comFoto = PRODUTOS.filter(p => p.foto);
-if (comFoto.length < 3) {
-  const p = comFoto[0];
-  document.querySelector('#destaques h2').textContent = 'Produto em destaque';
-  document.querySelector('.vitrine-mais').remove();
-  vitrine.className = 'destaque';
-  vitrine.innerHTML = `<div class="destaque-img"><img loading="lazy" alt=""></div>
-    <div class="destaque-info">
-      <span class="destaque-marca"></span>
-      <h3 class="destaque-nome"></h3>
-      <p class="destaque-desc"></p>
-      <span class="produto-preco">Preço sob consulta</span>
-      <div class="destaque-botoes">
-        <a class="btn btn-vermelho js-assunto-produto" target="_blank" rel="noopener">WA_ICONEConsultar preço</a>
-        <a class="btn btn-borda js-assunto" data-assunto="os produtos da loja" href="#" target="_blank" rel="noopener">Ver mais produtos</a>
-      </div>
-    </div>`.replace('WA_ICONE', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>');
-  vitrine.querySelector('img').src = p.foto;
-  vitrine.querySelector('img').alt = `${p.nome} ${p.marca}`;
-  vitrine.querySelector('.destaque-marca').textContent = p.marca;
-  vitrine.querySelector('.destaque-nome').textContent = p.nome;
-  vitrine.querySelector('.destaque-desc').textContent = p.descricao || '';
-  vitrine.querySelector('.js-assunto-produto').href = sobre(p.assunto);
-}
-else comFoto.forEach(p => {
-  const el = document.createElement('article');
-  el.className = 'produto';
-  el.innerHTML = `<div class="produto-img"><img loading="lazy" alt=""></div>
-    <div class="produto-info"><h3 class="produto-nome"><span class="produto-marca"></span> <span class="produto-titulo"></span></h3><span class="produto-preco">Preço sob consulta</span></div>
-    <a class="btn btn-vermelho" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>Consultar preço</a>`;
-  el.querySelector('img').src = p.foto;
-  el.querySelector('img').alt = `${p.nome} ${p.marca}`;
-  el.querySelector('.produto-marca').textContent = p.marca;
-  el.querySelector('.produto-titulo').textContent = p.nome;
-  el.querySelector('a').href = sobre(p.assunto);
-  vitrine.append(el);
-});
 
 // busca: o que a pessoa digitar vai para o WhatsApp da loja
 document.querySelectorAll('.js-busca').forEach(f => f.addEventListener('submit', e => {
@@ -499,8 +397,6 @@ document.querySelectorAll('.js-whats').forEach(a => a.href = waTexto(LOJA.texto)
 document.querySelectorAll('.js-assunto').forEach(a => a.href = sobre(a.dataset.assunto));
 document.querySelectorAll('.js-whats-icone').forEach(p => p.setAttribute('d', ICONE));
 document.querySelectorAll('.js-mapa').forEach(a => a.href = LOJA.mapa);
-document.getElementById('enderecoTexto').textContent = LOJA.endereco;
-document.getElementById('telefoneTexto').textContent = LOJA.telefone;
 
 // banner: só o primeiro slide entra no carregamento; troca a cada 6 s (parado para quem pediu menos movimento)
 const slides = [...document.querySelectorAll('.slide')];
