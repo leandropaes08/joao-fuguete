@@ -145,6 +145,7 @@ button { font: inherit; color: inherit; }
 .main-nav a:hover, .main-nav a[aria-current] { border-bottom-color: currentColor; }
 .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; }
 .header-cta { min-height: 40px; padding: 0 16px; font-size: 0.9rem; }
+.site-header:not(.solid) .btn-line.header-cta { background: rgba(22,14,26,0.55); color: #fff; }
 .lang-switch { display: flex; gap: 2px; }
 .lang-btn {
   min-width: 36px; height: 36px; padding: 0 8px;
@@ -412,6 +413,23 @@ a.gold-cell:hover .supporter-gold-hint { text-decoration: underline; text-underl
 }
 .back-to-top.visible { opacity: 1; pointer-events: auto; transform: none; }
 .back-to-top svg { width: 20px; height: 20px; }
+
+/* WhatsApp fixo: só no celular, depois da hero (no computador fica no menu de cima). Mesmo botão da zero8 */
+.whats-float {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40;
+  width: 56px; height: 56px; display: none; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);
+  background: var(--dark); color: #fff;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out, background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.whats-float.visible { opacity: 1; pointer-events: auto; transform: none; }
+.whats-float:hover { background: #fff; color: var(--dark); }
+.whats-float svg { width: 24px; height: 24px; }
+.header-whats svg { width: 18px; height: 18px; flex: none; }
+.header-whats { gap: 8px; }
+@media (max-width: 860px) { .whats-float { display: flex; } }
 
 .lightbox { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 2rem; background: rgba(22,14,26,0.96); opacity: 0; transition: opacity 0.2s ease; }
 .lightbox.open { opacity: 1; }

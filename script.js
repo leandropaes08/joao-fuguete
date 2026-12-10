@@ -12,8 +12,10 @@ applyTheme(localStorage.getItem('joao-theme') || 'dark');
 
 // Back to top button
 const backToTop = document.getElementById('backToTop');
+const whatsFloat = document.getElementById('whatsFloat');
 function onBackToTopScroll() {
   backToTop?.classList.toggle('visible', window.scrollY > window.innerHeight * 0.8);
+  whatsFloat?.classList.toggle('visible', window.scrollY > window.innerHeight * 0.8);
 }
 window.addEventListener('scroll', onBackToTopScroll, { passive: true });
 onBackToTopScroll();

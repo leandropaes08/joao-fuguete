@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacete & Cia, moto e bike shop em Manaus</title>
+<meta name="description" content="Capacete & Cia, moto e bike shop em Manaus: capacetes, bicicletas adulto e infantil, pneus, sapatilhas e oficina de bike.">
+<meta property="og:title" content="Capacete & Cia, moto e bike shop em Manaus">
+<meta property="og:description" content="Capacetes, bicicletas adulto e infantil, pneus, sapatilhas e oficina de bike. Atendimento pelo WhatsApp.">
+<meta property="og:image" content="https://leandropaes08.github.io/joao-fuguete/fotos/capacete-loja-1600.webp">
+<link rel="icon" type="image/png" href="fotos/capacete-logo-cheio.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Loja no padrão de e-commerce de bike (referência: The Biker Shop): faixa escura de aviso, cabeçalho na cor da marca,
+   busca larga, banner de ponta a ponta, títulos centrais com traço vermelho, vitrine que rola de lado no celular,
+   categorias com foto e WhatsApp fixo. Sem preço inventado: o preço é sempre "consultar no WhatsApp". */
+:root {
+  --tinta: #141214;
+  --area: #f4f3f1;
+  --linha: #e4e2df;
+  --vermelho: #d9161e;
+  --vermelho-escuro: #b40f16;
+  --gutter: 48px;
+  --largura: 1344px;
+  /* Sora: a mesma fonte da The Biker Shop */
+  --font: 'Sora', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: #fff; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+/* âncoras não ficam escondidas atrás do cabeçalho fixo */
+section[id] { scroll-margin-top: 176px; }
+.miolo { max-width: calc(var(--largura) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border-radius: 8px; border: 0;
+  font: 600 16px/1 var(--font); letter-spacing: -0.01em; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-vermelho { background: var(--vermelho); color: #fff; }
+.btn-vermelho:hover { background: var(--vermelho-escuro); }
+.btn-escuro { background: var(--tinta); color: #fff; }
+.btn-escuro:hover { background: #2c292c; }
+.btn-claro { background: #fff; color: var(--tinta); }
+.btn-claro:hover { background: var(--area); }
+.btn-borda { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha); }
+.btn-borda:hover { box-shadow: inset 0 0 0 1px var(--tinta); }
+
+/* FAIXA DE AVISO (escura, como na referência) */
+.aviso { background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; }
+.aviso .miolo { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.aviso-extra { display: flex; align-items: center; gap: 24px; }
+.aviso .aviso-voltar { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; text-decoration: none; }
+.aviso .aviso-voltar:hover { text-decoration: underline; }
+.aviso-voltar svg { width: 16px; height: 16px; }
+.aviso a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* CABEÇALHO na cor da marca */
+.topo { position: sticky; top: 0; z-index: 50; }
+.topo-marca { background: var(--vermelho); color: #fff; }
+.topo-linha { height: 76px; display: flex; align-items: center; gap: 24px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; flex: none; }
+.marca img { width: 40px; height: 42px; }
+.busca { flex: 1; max-width: 640px; display: flex; height: 44px; background: #fff; border-radius: 8px; overflow: hidden; }
+.busca input { flex: 1; min-width: 0; border: 0; padding: 0 16px; font: 500 16px var(--font); color: var(--tinta); background: none; }
+.busca input::placeholder { color: var(--tinta); }
+.busca input:focus { outline: none; }
+.busca:focus-within { box-shadow: 0 0 0 2px var(--tinta); }
+.busca button { width: 48px; border: 0; background: none; color: var(--tinta); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.busca button svg { width: 20px; height: 20px; }
+.topo-acoes { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.topo-whats { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.topo-whats svg { width: 26px; height: 26px; flex: none; }
+.topo-whats small { display: block; font-size: 13px; font-weight: 500; }
+.voltar { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; }
+.voltar svg { width: 18px; height: 18px; }
+.voltar:hover { text-decoration: underline; text-underline-offset: 4px; }
+.icone-btn { width: 44px; height: 44px; display: none; align-items: center; justify-content: center; background: none; border: 0; color: inherit; cursor: pointer; flex: none; }
+.icone-btn svg { width: 24px; height: 24px; }
+/* linha de categorias, branca */
+.topo-nav { background: #fff; border-bottom: 1px solid var(--linha); }
+.categorias-nav { display: flex; gap: 32px; height: 48px; align-items: center; font-size: 14px; font-weight: 600; }
+.categorias-nav a { padding: 12px 0; border-bottom: 2px solid transparent; }
+.categorias-nav a:hover { border-bottom-color: var(--vermelho); }
+.categorias-nav .promo { margin-left: auto; padding: 8px 14px; border: 0; border-radius: 8px; background: var(--vermelho); color: #fff; }
+.categorias-nav .promo:hover { background: var(--vermelho-escuro); }
+.busca-celular { display: none; }
+
+/* MENU DO CELULAR */
+.menu { position: fixed; inset: 0; z-index: 60; background: #fff; display: flex; flex-direction: column; overflow-y: auto; }
+.menu[hidden] { display: none; }
+.menu-topo { height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; background: var(--vermelho); color: #fff; }
+.menu-topo .icone-btn { display: inline-flex; }
+.menu-links { display: flex; flex-direction: column; padding: 8px 16px 0; }
+.menu-links a { min-height: 56px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 600; border-bottom: 1px solid var(--linha); }
+.menu-links a::after { content: "›"; font-size: 22px; }
+.menu-links .promo { color: var(--vermelho); }
+.menu-acoes { padding: 24px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+/* BANNER: de ponta a ponta, texto sobre a foto, setas no computador */
+.banner { position: relative; display: grid; overflow: hidden; background: var(--tinta); }
+/* altura da tela menos aviso + cabeçalho (36 + 76 + 48 no computador; 36 + 60 + 48 no celular) */
+.slide { grid-area: 1 / 1; position: relative; min-height: max(520px, calc(100svh - 160px)); display: flex; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.slide.ativa { opacity: 1; visibility: visible; transition: opacity 0.6s ease; }
+.slide-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide-texto { position: relative; z-index: 1; width: 100%; max-width: calc(var(--largura) + var(--gutter) * 2); margin: 0 auto; padding: 48px var(--gutter) 112px; color: #fff; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.slide h1, .slide h2 { font-size: clamp(34px, 4vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; max-width: 12ch; }
+.slide p { font-size: 18px; line-height: 1.4; max-width: 32ch; }
+.slide--escuro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,20,0.85) 0%, rgba(20,18,20,0.5) 50%, rgba(20,18,20,0.05) 100%); }
+.slide--produto { background: var(--area); }
+.slide--produto .slide-texto { color: var(--tinta); }
+.slide--produto .slide-produto-img { position: absolute; right: max(var(--gutter), calc((100% - var(--largura)) / 2)); top: 32px; bottom: 32px; width: 46%; height: calc(100% - 64px); object-fit: contain; mix-blend-mode: multiply; }
+/* setas e marcadores juntos, embaixo à esquerda (a direita é do WhatsApp fixo), na margem do conteúdo */
+.banner-controles { position: absolute; z-index: 2; left: 0; right: 0; bottom: 40px; pointer-events: none; }
+.banner-controles .miolo { display: flex; justify-content: flex-start; }
+.banner-controles-caixa { pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 8px; background: rgba(20,18,20,0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.banner-seta { width: 40px; height: 40px; border: 0; border-radius: 6px; background: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color 0.15s ease-out; }
+.banner-seta:hover { background: rgba(255,255,255,0.14); }
+.banner-seta svg { width: 20px; height: 20px; }
+.banner-pontos { display: flex; }
+.banner-pontos button { width: 28px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.banner-pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.45); transition: background-color 0.15s ease-out, width 0.15s ease-out; }
+.banner-pontos button[aria-current="true"]::before { width: 20px; border-radius: 4px; background: #fff; }
+
+/* BENEFÍCIOS: só o que é verdade na loja */
+.beneficios { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--linha); }
+.beneficio { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px 16px; }
+.beneficio + .beneficio { border-left: 1px solid var(--linha); }
+.beneficio svg { width: 28px; height: 28px; flex: none; color: var(--vermelho); }
+.beneficio strong { display: block; font-size: 15px; font-weight: 700; }
+.beneficio span { display: block; font-size: 14px; margin-top: 2px; }
+
+/* SEÇÕES: título central com traço vermelho */
+.secao { padding-top: 64px; }
+.secao-titulo { text-align: center; margin-bottom: 32px; }
+.secao-titulo h2 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; }
+.secao-titulo h2::after { content: ""; display: block; width: 48px; height: 3px; margin: 12px auto 0; border-radius: 2px; background: var(--vermelho); }
+
+/* VITRINE */
+/* centralizada: com poucos produtos não sobra buraco à direita */
+.vitrine { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.produto { flex: 0 1 calc((100% - 48px) / 4); }
+.produto { display: flex; flex-direction: column; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; background: #fff; }
+.produto-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.produto-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.produto-info { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.produto-nome { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.produto-marca { font-weight: 700; }
+.produto-preco { margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--vermelho); }
+.produto .btn { margin: 0 16px 16px; }
+.vitrine-mais { display: flex; justify-content: center; margin-top: 24px; }
+/* produto em destaque (quando há poucos produtos com foto) */
+.destaque { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.destaque-img { background: var(--area); display: flex; align-items: center; justify-content: center; padding: 48px; min-height: 440px; }
+.destaque-img img { width: 100%; max-height: 380px; object-fit: contain; mix-blend-mode: multiply; }
+.destaque-info { padding: 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; }
+.destaque-marca { font-size: 15px; font-weight: 700; color: var(--vermelho); }
+.destaque-nome { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.destaque-desc { font-size: 17px; line-height: 1.5; max-width: 36ch; }
+.destaque .produto-preco { font-size: 18px; }
+.destaque-botoes { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* CATEGORIAS COM FOTO */
+.cats-foto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cat-foto { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
+.cat-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+.cat-foto:hover img { transform: scale(1.03); }
+.cat-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,20,0) 45%, rgba(20,18,20,0.8) 100%); }
+.cat-foto strong, .cat-foto span { position: relative; z-index: 1; }
+.cat-foto strong { font-size: 24px; font-weight: 400; letter-spacing: -0.01em; text-shadow: 0 1px 8px rgba(0,0,0,0.25); }
+.cat-foto span { margin-top: 4px; font-size: 14px; font-weight: 400; }
+/* demais categorias: botões de atalho */
+
+/* LOJA FÍSICA */
+.loja-fisica { display: grid; grid-template-columns: 1.1fr 1fr; border-radius: 8px; overflow: hidden; background: var(--area); }
+.loja-fisica img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+.loja-fisica-texto { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.loja-fisica h2 { font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; letter-spacing: -0.015em; }
+.loja-fisica dl { display: flex; flex-direction: column; border-top: 1px solid var(--linha); }
+.loja-fisica dl div { padding: 16px 0; border-bottom: 1px solid var(--linha); }
+.loja-fisica dt { font-size: 14px; font-weight: 700; }
+.loja-fisica dd { margin-top: 4px; font-size: 18px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.loja-fisica dd a { text-decoration: underline; text-underline-offset: 4px; }
+.loja-fisica .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.rodape { margin-top: 72px; background: var(--vermelho); color: #fff; }
+.rodape .miolo { min-height: 96px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 15px; font-weight: 500; }
+
+/* WHATSAPP FIXO (mesmo botão da zero8) */
+.whats-float {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40;
+  width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: var(--tinta); color: #fff;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.whats-float:hover { background: #fff; color: var(--tinta); }
+.whats-float svg { width: 24px; height: 24px; }
+
+@media (max-width: 1100px) {
+  .produto { flex-basis: calc((100% - 32px) / 3); }
+  .topo-whats small { display: none; }
+}
+@media (max-width: 860px) {
+  :root { --gutter: 16px; }
+  .aviso { font-size: 13px; }
+  .aviso .miolo { justify-content: center; text-align: center; }
+  .aviso .aviso-extra { display: none; }
+  /* cabeçalho do celular: menu à esquerda, marca, WhatsApp à direita; busca embaixo */
+  .topo-linha { height: 60px; gap: 4px; padding-left: 4px; padding-right: 4px; }
+  .icone-btn { display: inline-flex; }
+  .marca { font-size: 18px; margin-right: auto; }
+  .marca img { width: 34px; height: 36px; }
+  .topo-linha .busca, .topo-acoes, .topo-nav { display: none; }
+  .busca-celular { display: block; background: #fff; border-bottom: 1px solid var(--linha); }
+  .busca-celular .busca { max-width: none; border-radius: 0; height: 48px; }
+  .busca-celular .busca:focus-within { box-shadow: inset 0 0 0 2px var(--tinta); }
+  /* banner: foto inteira com texto por cima, centralizado */
+  .slide { min-height: max(480px, calc(100svh - 144px)); align-items: flex-end; }
+  .slide-texto { padding: 32px 20px 48px; align-items: center; text-align: center; gap: 16px; }
+  .slide h1, .slide h2 { font-size: 30px; }
+  .slide p { font-size: 16px; }
+  .slide--escuro::after { background: linear-gradient(180deg, rgba(20,18,20,0.05) 0%, rgba(20,18,20,0.85) 75%); }
+  .slide--produto .slide-produto-img { left: 16px; right: 16px; top: 16px; bottom: auto; width: calc(100% - 32px); height: 52%; }
+  .slide-texto { padding-bottom: 72px; }
+  .banner-controles { bottom: 16px; }
+  .banner-controles .miolo { justify-content: center; }
+  .banner-seta { display: none; }
+  .beneficios { grid-template-columns: 1fr; padding: 0 16px; }
+  .beneficio { justify-content: flex-start; padding: 14px 0; }
+  .beneficio + .beneficio { border-left: 0; border-top: 1px solid var(--linha); }
+  .secao { padding-top: 48px; }
+  .secao-titulo { margin-bottom: 24px; }
+  /* vitrine rola de lado no celular */
+  .vitrine { flex-wrap: nowrap; justify-content: safe center; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
+  .vitrine::-webkit-scrollbar { display: none; }
+  .produto { flex: 0 0 72%; scroll-snap-align: start; }
+  .cats-foto { grid-template-columns: 1fr; gap: 12px; }
+  /* como na The Biker: foto mais alta, nome fino embaixo */
+  .cat-foto { aspect-ratio: 5 / 4; padding: 20px; }
+  .cat-foto strong { font-size: 20px; }
+  .cat-foto span { font-size: 13px; }
+  .destaque { grid-template-columns: 1fr; }
+  .destaque-img { min-height: 0; padding: 24px; }
+  .destaque-img img { max-height: 240px; }
+  .destaque-info { padding: 24px; }
+  .destaque-botoes, .destaque-botoes .btn { width: 100%; }
+  .loja-fisica { grid-template-columns: 1fr; }
+  .loja-fisica img { min-height: 220px; height: 220px; }
+  .loja-fisica-texto { padding: 24px; }
+  .loja-fisica .botoes .btn { width: 100%; }
+  .rodape .miolo { flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 24px; padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .slide, .slide.ativa { transition: none; } .cat-foto img { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="aviso">
+  <div class="miolo">
+    <a class="js-assunto" data-assunto="as promoções de fim de ano" href="#" target="_blank" rel="noopener">Promoções de fim de ano no WhatsApp</a>
+    <div class="aviso-extra"><span>Loja física na Av. Boulevard, 365, Manaus</span><a class="aviso-voltar" href="index.html#apoiadores"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M5 12l6-6M5 12l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar para o João</a></div>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="topo-marca">
+    <div class="miolo topo-linha">
+      <button type="button" class="icone-btn" id="abrirMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a href="#inicio" class="marca"><img src="fotos/capacete-logo-cheio.png" width="40" height="42" alt="">Capacete & Cia</a>
+      <form class="busca js-busca" role="search">
+        <input type="search" name="q" placeholder="O que você está buscando?" aria-label="O que você está buscando?" enterkeyhint="search">
+        <button type="submit" aria-label="Buscar no WhatsApp da loja"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </form>
+      <div class="topo-acoes">
+        <a class="topo-whats js-whats" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg><span><small>Atendimento no WhatsApp</small>(92) 98492-1033</span></a>
+      </div>
+      <a class="icone-btn js-whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg></a>
+    </div>
+  </div>
+  <div class="busca-celular">
+    <form class="busca js-busca" role="search">
+      <input type="search" name="q" placeholder="O que você está buscando?" aria-label="O que você está buscando?" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar no WhatsApp da loja"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </form>
+  </div>
+  <div class="topo-nav">
+    <nav class="miolo categorias-nav" aria-label="Categorias">
+      <a class="js-assunto" data-assunto="capacetes" href="#" target="_blank" rel="noopener">Capacetes</a>
+      <a class="js-assunto" data-assunto="bicicletas adulto" href="#" target="_blank" rel="noopener">Bicicletas adulto</a>
+      <a class="js-assunto" data-assunto="a oficina de bike" href="#" target="_blank" rel="noopener">Oficina de bike</a>
+      <a class="promo js-assunto" data-assunto="as promoções de fim de ano" href="#" target="_blank" rel="noopener">Promoções</a>
+    </nav>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-topo">
+    <span class="marca"><img src="fotos/capacete-logo-cheio.png" width="34" height="36" alt="">Capacete & Cia</span>
+    <button type="button" class="icone-btn" data-fechar aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="menu-links" aria-label="Categorias">
+    <a class="js-assunto" data-assunto="capacetes" href="#" target="_blank" rel="noopener">Capacetes</a>
+    <a class="js-assunto" data-assunto="bicicletas adulto" href="#" target="_blank" rel="noopener">Bicicletas adulto</a>
+    <a class="js-assunto" data-assunto="a oficina de bike" href="#" target="_blank" rel="noopener">Oficina de bike</a>
+    <a class="promo js-assunto" data-assunto="as promoções de fim de ano" href="#" target="_blank" rel="noopener">Promoções</a>
+    <a href="#loja-fisica" data-fechar>Endereço</a>
+    <a href="index.html#apoiadores">Voltar para o João</a>
+  </nav>
+  <div class="menu-acoes">
+    <a class="btn btn-vermelho js-whats" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>Falar no WhatsApp</a>
+    <a class="btn btn-borda js-mapa" href="#" target="_blank" rel="noopener">Como chegar</a>
+  </div>
+</div>
+
+<main id="inicio">
+  <section class="banner" aria-roledescription="carrossel" aria-label="Destaques da loja">
+    <div class="slide slide--escuro ativa" aria-roledescription="slide" aria-label="1 de 3">
+      <img class="slide-foto" src="fotos/capacete-hero-joao-noite-1600.webp" srcset="fotos/capacete-hero-joao-noite-960.webp 960w, fotos/capacete-hero-joao-noite-1600.webp 1600w" sizes="100vw" fetchpriority="high" alt="Ciclista de capacete pedalando ao entardecer">
+      <div class="slide-texto">
+        <h1>Promoções de fim de ano</h1>
+        <p>Capacetes, bicicletas, pneus e sapatilhas. Pergunte as condições pelo WhatsApp.</p>
+        <a class="btn btn-claro js-assunto" data-assunto="as promoções de fim de ano" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>Ver promoções</a>
+      </div>
+    </div>
+
+    <div class="slide slide--produto" aria-roledescription="slide" aria-label="2 de 3">
+      <img class="slide-produto-img" data-src="fotos/produto-capacete-met-aero.webp" width="1000" height="769" alt="Capacete aero MET branco">
+      <div class="slide-texto">
+        <h2>Capacete aero MET</h2>
+        <p>Aerodinâmico, para contrarrelógio e triathlon.</p>
+        <a class="btn btn-vermelho js-assunto" data-assunto="o capacete aero MET" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>Consultar preço</a>
+      </div>
+    </div>
+
+    <div class="slide slide--escuro" aria-roledescription="slide" aria-label="3 de 3">
+      <img class="slide-foto" data-srcset="fotos/capacete-loja-960.webp 960w, fotos/capacete-loja-1600.webp 1600w" sizes="100vw" alt="Fachada da loja Capacete & Cia, moto e bike shop, em Manaus">
+      <div class="slide-texto">
+        <h2>Visite a loja e a oficina</h2>
+        <p>Av. Boulevard, 365, Nossa Senhora das Graças, Manaus.</p>
+        <a class="btn btn-vermelho js-mapa" href="#" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+
+    <div class="banner-controles"><div class="miolo"><div class="banner-controles-caixa">
+    <button type="button" class="banner-seta banner-seta--ant" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="banner-pontos" role="group" aria-label="Escolher destaque"></div>
+    <button type="button" class="banner-seta banner-seta--prox" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div></div></div>
+  </section>
+
+  <div class="miolo beneficios">
+    <div class="beneficio">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>
+      <div><strong>Atendimento no WhatsApp</strong><span>(92) 98492-1033</span></div>
+    </div>
+    <div class="beneficio">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+      <div><strong>Loja física em Manaus</strong><span>Av. Boulevard, 365</span></div>
+    </div>
+    <div class="beneficio">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.3-.6-.6-2.3 2.3-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div><strong>Oficina de bike</strong><span>Na própria loja</span></div>
+    </div>
+  </div>
+
+  <section class="miolo secao" id="destaques">
+    <div class="secao-titulo"><h2>Destaques da semana</h2></div>
+    <div class="vitrine" id="vitrine"></div>
+    <div class="vitrine-mais"><a class="btn btn-borda js-assunto" data-assunto="os produtos da loja" href="#" target="_blank" rel="noopener">Ver mais produtos no WhatsApp</a></div>
+  </section>
+
+  <section class="miolo secao" id="categorias">
+    <div class="secao-titulo"><h2>Compre por categoria</h2></div>
+    <div class="cats-foto">
+      <a class="cat-foto js-assunto" data-assunto="capacetes" href="#" target="_blank" rel="noopener">
+        <img loading="lazy" src="fotos/cat-capacetes.webp" width="640" height="800" alt="">
+        <strong>Capacetes</strong><span>Compre agora ›</span>
+      </a>
+      <a class="cat-foto js-assunto" data-assunto="bicicletas" href="#" target="_blank" rel="noopener">
+        <img loading="lazy" src="fotos/cat-bicicletas.webp" width="640" height="800" alt="">
+        <strong>Bicicletas</strong><span>Compre agora ›</span>
+      </a>
+      <a class="cat-foto js-assunto" data-assunto="a oficina de bike" href="#" target="_blank" rel="noopener">
+        <img loading="lazy" src="fotos/cat-loja.webp" width="640" height="800" alt="">
+        <strong>Oficina de bike</strong><span>Agende pelo WhatsApp ›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="miolo secao" id="loja-fisica">
+    <div class="loja-fisica">
+      <img loading="lazy" src="fotos/capacete-loja-1600.webp" srcset="fotos/capacete-loja-960.webp 960w, fotos/capacete-loja-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 55vw" alt="Fachada da loja Capacete & Cia">
+      <div class="loja-fisica-texto">
+        <h2>Onde fica</h2>
+        <dl>
+          <div><dt>Endereço</dt><dd id="enderecoTexto"></dd></div>
+          <div><dt>WhatsApp</dt><dd><a class="js-whats" href="#" target="_blank" rel="noopener" id="telefoneTexto"></a></dd></div>
+        </dl>
+        <div class="botoes">
+          <a class="btn btn-vermelho js-mapa" href="#" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-borda js-whats" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <a class="voltar" style="padding:0" href="index.html#apoiadores">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M5 12l6-6M5 12l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar para o João
+    </a>
+    <span>Capacete & Cia, apoiadora do João Fuguete</span>
+  </div>
+</footer>
+
+<a class="whats-float js-whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg></a>
+
+<script>
+// dados da loja num lugar só
+const LOJA = {
+  whatsapp: '5592984921033',
+  telefone: '(92) 98492-1033',
+  endereco: 'Av. Boulevard, 365, Nossa Senhora das Graças, Manaus, AM, 69053-350',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Capacete & Cia, Av. Boulevard, 365, Nossa Senhora das Graças, Manaus, AM, 69053-350'),
+  texto: 'Olá! Vi a Capacete & Cia no site do João Fuguete.',
+};
+// vitrine: produto sem foto não aparece (entra quando a foto chegar em fotos/)
+const PRODUTOS = [
+  { marca: 'MET', nome: 'Capacete aero', foto: 'fotos/produto-capacete-met-aero.webp', assunto: 'o capacete aero MET', descricao: 'Capacete aerodinâmico para contrarrelógio e triathlon.' },
+  { marca: 'Continental', nome: 'Pneu para speed', foto: null, assunto: 'o pneu Continental para speed' },
+  { marca: 'Shimano', nome: 'Sapatilha RC5', foto: null, assunto: 'a sapatilha Shimano RC5' },
+];
+const ICONE = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
+
+const waTexto = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
+const sobre = assunto => waTexto(`Olá! Vi a Capacete & Cia no site do João Fuguete e quero saber sobre ${assunto}.`);
+
+// vitrine: com menos de 3 produtos com foto, o primeiro vira "produto em destaque" grande (grade com 1 ou 2 cartões fica com cara de página vazia)
+const vitrine = document.getElementById('vitrine');
+const comFoto = PRODUTOS.filter(p => p.foto);
+if (comFoto.length < 3) {
+  const p = comFoto[0];
+  document.querySelector('#destaques h2').textContent = 'Produto em destaque';
+  document.querySelector('.vitrine-mais').remove();
+  vitrine.className = 'destaque';
+  vitrine.innerHTML = `<div class="destaque-img"><img loading="lazy" alt=""></div>
+    <div class="destaque-info">
+      <span class="destaque-marca"></span>
+      <h3 class="destaque-nome"></h3>
+      <p class="destaque-desc"></p>
+      <span class="produto-preco">Preço sob consulta</span>
+      <div class="destaque-botoes">
+        <a class="btn btn-vermelho js-assunto-produto" target="_blank" rel="noopener">WA_ICONEConsultar preço</a>
+        <a class="btn btn-borda js-assunto" data-assunto="os produtos da loja" href="#" target="_blank" rel="noopener">Ver mais produtos</a>
+      </div>
+    </div>`.replace('WA_ICONE', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>');
+  vitrine.querySelector('img').src = p.foto;
+  vitrine.querySelector('img').alt = `${p.nome} ${p.marca}`;
+  vitrine.querySelector('.destaque-marca').textContent = p.marca;
+  vitrine.querySelector('.destaque-nome').textContent = p.nome;
+  vitrine.querySelector('.destaque-desc').textContent = p.descricao || '';
+  vitrine.querySelector('.js-assunto-produto').href = sobre(p.assunto);
+}
+else comFoto.forEach(p => {
+  const el = document.createElement('article');
+  el.className = 'produto';
+  el.innerHTML = `<div class="produto-img"><img loading="lazy" alt=""></div>
+    <div class="produto-info"><h3 class="produto-nome"><span class="produto-marca"></span> <span class="produto-titulo"></span></h3><span class="produto-preco">Preço sob consulta</span></div>
+    <a class="btn btn-vermelho" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="js-whats-icone"/></svg>Consultar preço</a>`;
+  el.querySelector('img').src = p.foto;
+  el.querySelector('img').alt = `${p.nome} ${p.marca}`;
+  el.querySelector('.produto-marca').textContent = p.marca;
+  el.querySelector('.produto-titulo').textContent = p.nome;
+  el.querySelector('a').href = sobre(p.assunto);
+  vitrine.append(el);
+});
+
+// busca: o que a pessoa digitar vai para o WhatsApp da loja
+document.querySelectorAll('.js-busca').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const q = f.q.value.trim();
+  window.open(q ? waTexto(`Olá! Vi a Capacete & Cia no site do João Fuguete. Estou procurando: ${q}`) : waTexto(LOJA.texto), '_blank', 'noopener');
+}));
+
+document.querySelectorAll('.js-whats').forEach(a => a.href = waTexto(LOJA.texto));
+document.querySelectorAll('.js-assunto').forEach(a => a.href = sobre(a.dataset.assunto));
+document.querySelectorAll('.js-whats-icone').forEach(p => p.setAttribute('d', ICONE));
+document.querySelectorAll('.js-mapa').forEach(a => a.href = LOJA.mapa);
+document.getElementById('enderecoTexto').textContent = LOJA.endereco;
+document.getElementById('telefoneTexto').textContent = LOJA.telefone;
+
+// banner: só o primeiro slide entra no carregamento; troca a cada 6 s (parado para quem pediu menos movimento)
+const slides = [...document.querySelectorAll('.slide')];
+const pontos = document.querySelector('.banner-pontos');
+let atual = 0, timer;
+slides.forEach((sl, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', `Destaque ${i + 1} de ${slides.length}`);
+  b.addEventListener('click', () => { ir(i); tocar(); });
+  pontos.append(b);
+});
+function ir(i) {
+  slides[atual].classList.remove('ativa'); slides[atual].inert = true;
+  atual = (i + slides.length) % slides.length;
+  slides[atual].classList.add('ativa'); slides[atual].inert = false;
+  pontos.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === atual));
+}
+function tocar() {
+  clearInterval(timer);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => ir(atual + 1), 6000);
+}
+document.querySelector('.banner-seta--ant').addEventListener('click', () => { ir(atual - 1); tocar(); });
+document.querySelector('.banner-seta--prox').addEventListener('click', () => { ir(atual + 1); tocar(); });
+slides.forEach((sl, i) => { if (i) sl.inert = true; });
+ir(0);
+window.addEventListener('load', () => {
+  document.querySelectorAll('.banner [data-srcset]').forEach(f => f.srcset = f.dataset.srcset);
+  document.querySelectorAll('.banner [data-src]').forEach(f => f.src = f.dataset.src);
+  tocar();
+});
+
+// menu do celular
+const menu = document.getElementById('menu');
+const abrir = document.getElementById('abrirMenu');
+const fechar = () => { menu.hidden = true; abrir.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; abrir.focus(); };
+abrir.addEventListener('click', () => { menu.hidden = false; abrir.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('[data-fechar]').focus(); });
+menu.querySelectorAll('[data-fechar]').forEach(el => el.addEventListener('click', fechar));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) fechar(); });
+</script>
+</body>
+</html>
