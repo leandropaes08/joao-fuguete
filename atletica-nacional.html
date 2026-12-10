@@ -34,7 +34,7 @@
   --font: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 body { font-family: var(--font); background: var(--branco); color: var(--marinho); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
@@ -58,7 +58,12 @@ button { font: inherit; color: inherit; }
 
 /* MENU sólido */
 .topo { position: sticky; top: 0; z-index: 50; background: var(--marinho); color: var(--branco); }
-.topo .miolo { height: 80px; display: flex; align-items: center; gap: 40px; }
+/* faixa fina de volta ao site do João, acima do menu */
+.voltar-faixa { background: var(--laranja); color: var(--marinho); }
+.topo .voltar-faixa .miolo { height: 40px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.voltar-faixa svg { width: 18px; height: 18px; flex: none; }
+.voltar-faixa a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topo > .miolo { height: 80px; display: flex; align-items: center; gap: 40px; }
 .marca { display: inline-flex; align-items: center; min-height: 44px; flex: none; }
 .marca img { width: 216px; height: auto; }
 .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 600; }
@@ -85,7 +90,7 @@ button { font: inherit; color: inherit; }
 
 /* BANNERS em carrossel, de ponta a ponta */
 .banner { position: relative; display: grid; overflow: hidden; background: var(--marinho); color: var(--branco); }
-.slide { grid-area: 1 / 1; position: relative; min-height: max(560px, calc(100svh - 80px - 88px)); display: flex; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.slide { grid-area: 1 / 1; position: relative; min-height: max(560px, calc(100svh - 120px - 88px)); display: flex; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
 .slide.ativa { opacity: 1; visibility: visible; transition: opacity 0.6s ease; }
 .slide-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
 .slide--foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,22,39,0.92) 0%, rgba(8,22,39,0.6) 45%, rgba(8,22,39,0) 80%); }
@@ -203,13 +208,13 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 860px) {
   :root { --gutter: 16px; }
-  html { scroll-padding-top: 64px; }
-  .topo .miolo { height: 64px; gap: 8px; }
+  html { scroll-padding-top: 104px; }
+  .topo > .miolo { height: 64px; gap: 8px; }
   .icone-btn { display: inline-flex; margin-left: -10px; }
   .marca { margin-right: auto; }
   .marca img { width: 168px; }
   .topo-acoes .btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
-  .slide { min-height: max(520px, calc(100svh - 64px - 120px)); align-items: flex-end; }
+  .slide { min-height: max(520px, calc(100svh - 104px - 120px)); align-items: flex-end; }
   .slide-texto { padding: 32px var(--gutter) 64px; gap: 16px; }
   .slide h1, .slide h2 { font-size: 44px; }
   .slide p { font-size: 17px; }
@@ -254,6 +259,12 @@ button { font: inherit; color: inherit; }
 <body>
 
 <header class="topo">
+  <div class="voltar-faixa">
+    <a class="miolo" href="index.html#apoiadores">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M5 12l6-6M5 12l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar para o site do João Fuguete
+    </a>
+  </div>
   <div class="miolo">
     <button type="button" class="icone-btn" id="navToggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Abrir menu">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -284,6 +295,7 @@ button { font: inherit; color: inherit; }
     <a href="#planos">Planos</a>
     <a href="#experimental">Aula experimental</a>
     <a href="#unidade">Unidade e horários</a>
+    <a href="index.html#apoiadores">Voltar para o João</a>
   </nav>
   <div class="menu-acoes">
     <a class="btn btn-laranja" href="https://linktr.ee/atleticanacional" target="_blank" rel="noopener">Matricule-se</a>
