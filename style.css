@@ -34,13 +34,7 @@
 .theme-switch button::before { content: ""; position: absolute; inset: -8px; }
 .theme-switch button { position: relative; }
 .theme-switch button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sw); }
-/* ============ TEMAS PARA O CLIENTE ESCOLHER (?tema=azul-noite / ?tema=escuro) ============ */
-:root[data-tema="azul-noite"] {
-  --ink: #0b1630; --accent: #0b1630; --accent-pressed: #1a2747;
-  --line: rgba(11,22,48,0.16); --line-strong: rgba(11,22,48,0.58);
-  --tint: rgba(11,22,48,0.07); --tint-hover: rgba(11,22,48,0.12);
-  --chart-from: #9fb4e6;
-}
+/* ============ TEMA PARA O CLIENTE ESCOLHER (?tema=escuro) ============ */
 /* escuro no padrão de apps profissionais: fundo quase preto neutro, texto claro cheio, linhas sutis, botão principal claro */
 :root[data-tema="escuro"] {
   /* tons de app (iOS/Material): camadas entre #18 e #2a, nada de preto puro */

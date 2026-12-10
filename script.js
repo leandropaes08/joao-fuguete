@@ -117,7 +117,7 @@ const statObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 statEls.forEach(el => statObserver.observe(el));
 
-// TEMPORÁRIO: seletor de cor para o cliente escolher (roxo, azul-noite, escuro)
+// TEMPORÁRIO: seletor de cor para o cliente escolher (roxo ou escuro)
 const themeButtons = document.querySelectorAll('[data-tema-opcao]');
 function setTema(t) {
   if (t) document.documentElement.dataset.tema = t; else delete document.documentElement.dataset.tema;
