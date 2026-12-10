@@ -68,13 +68,6 @@ export const JoaoHero = () => {
             data-i18n="hero.ctaResults"
             dangerouslySetInnerHTML={{ __html: "Ver resultados" }}
           />
-          <button
-            type="button"
-            className="btn btn-ghost col-span-2"
-            data-i18n="torcida.btn"
-            onClick={() => window.abrirTorcida?.()}
-            dangerouslySetInnerHTML={{ __html: "Entrar pra torcida" }}
-          />
         </div>
 
         {/* Informação real no lugar de slogan: a próxima prova, a mesma da contagem regressiva logo abaixo. */}
