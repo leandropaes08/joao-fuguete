@@ -313,6 +313,9 @@ button { font: inherit; color: inherit; }
 .countdown-unit { padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
 .countdown-unit span { display: block; font-size: clamp(64px, 8vw, 136px); line-height: 0.85; letter-spacing: -0.025em; font-weight: 500; }
 .countdown-unit small { display: block; margin-top: 12px; font-size: 1rem; color: var(--ink-soft); }
+/* resultado: tempos com dois pontos não cabem em 4 colunas, então 2x2 e fonte menor */
+.countdown--result { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+.countdown--result .countdown-unit span { font-size: clamp(40px, 5vw, 88px); }
 
 /* ============ GALERIA ============ */
 .gallery { background: var(--dark); color: var(--on-dark); padding-bottom: var(--section); }
@@ -495,6 +498,7 @@ a.gold-cell:hover .supporter-gold-hint { text-decoration: underline; text-underl
   .countdown { gap: 8px; }
   .countdown-unit span { font-size: clamp(46px, 15vw, 68px); }
   .countdown-unit small { margin-top: 8px; font-size: 0.875rem; }
+  .countdown--result .countdown-unit span { font-size: clamp(32px, 10vw, 48px); }
 
   .gallery-head { flex-direction: column; align-items: flex-start; }
   .gallery-item { height: 440px; }

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Inter+Tight:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=65">
+<link rel="stylesheet" href="style.css?v=66">
 <link rel="stylesheet" href="hero-dist/hero.css?v=26">
 <!-- tema para o cliente comparar: ?tema=escuro -->
 <script>(function(){var t=new URLSearchParams(location.search).get("tema");try{t=t||localStorage.getItem("joao-tema")}catch(e){}if(t==="escuro")document.documentElement.dataset.tema=t;})();</script>
@@ -104,15 +104,14 @@
   <!-- PRÓXIMA PROVA: título e data à esquerda, contagem à direita (empilha no celular) -->
   <section class="section next-race" id="proxima">
     <div class="next-race-head" data-reveal>
-      <h2 data-i18n="hero.inviteTitle">Próximo desafio: Troféu Brasil</h2>
-      <p class="next-race-date" data-i18n="upcoming.card1.date">13 de dezembro de 2026</p>
-      <a class="next-race-link" href="#" role="button" data-i18n="torcida.btn" onclick="abrirTorcida(); return false">Entrar pra torcida</a>
+      <h2 data-i18n="hero.inviteTitle">Campeão do Troféu Brasil</h2>
+      <p class="next-race-date" data-i18n="result.meta">1º lugar na categoria 12 a 14 anos, distância Short, 13 de dezembro de 2026</p>
     </div>
-    <div class="countdown" id="countdown" data-reveal>
-      <div class="countdown-unit"><span id="cd-days">00</span><small data-i18n="countdown.days">Dias</small></div>
-      <div class="countdown-unit"><span id="cd-hours">00</span><small data-i18n="countdown.hours">Horas</small></div>
-      <div class="countdown-unit"><span id="cd-min">00</span><small data-i18n="countdown.min">Min</small></div>
-      <div class="countdown-unit"><span id="cd-sec">00</span><small data-i18n="countdown.sec">Seg</small></div>
+    <div class="countdown countdown--result" data-reveal>
+      <div class="countdown-unit"><span>1:21:32</span><small data-i18n="result.total">Tempo total</small></div>
+      <div class="countdown-unit"><span>18:02</span><small data-i18n="result.swim">Natação</small></div>
+      <div class="countdown-unit"><span>36:25</span><small data-i18n="result.bike">Ciclismo</small></div>
+      <div class="countdown-unit"><span>22:57</span><small data-i18n="result.run">Corrida</small></div>
     </div>
   </section>
 
@@ -129,6 +128,11 @@
   <section class="section races" id="provas">
     <h2 class="list-title" data-reveal data-i18n="races.title">Alguns resultados</h2>
     <ol class="race-list" data-reveal-group>
+      <li class="race-row" data-reveal>
+        <span class="race-place" data-i18n="races.card20.place">1º</span>
+        <div class="race-name"><h3 data-i18n="races.card20.title">Troféu Brasil de Triathlon 2026, Short</h3></div>
+        <p data-i18n="races.card20.desc">1º lugar, categoria 12 a 14 anos, 1:21:32</p>
+      </li>
       <li class="race-row" data-reveal>
         <span class="race-place" data-i18n="races.card16.place">6º</span>
         <div class="race-name"><h3 data-i18n="races.card16.title">Ranking Nacional de Triathlon</h3></div>
@@ -261,6 +265,7 @@
       <div class="milestone" data-reveal><span class="milestone-year">2026</span><h3 data-i18n="trajectory.2026.title">Jogos Escolares Brasileiros</h3></div>
       <div class="milestone" data-reveal><span class="milestone-year">2026</span><h3 data-i18n="trajectory.2026b.title">Campeão do JEAS no ciclismo e no atletismo</h3></div>
       <div class="milestone" data-reveal><span class="milestone-year">2026</span><h3 data-i18n="trajectory.2026c.title">6º no Ranking Nacional de Triathlon, categoria Youth</h3></div>
+      <div class="milestone" data-reveal><span class="milestone-year">2026</span><h3 data-i18n="trajectory.2026d.title">Campeão do Troféu Brasil de Triathlon</h3></div>
     </div>
     <div class="trajectory-photo">
       <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-aceno-1200.webp" srcset="fotos/joao-ciclismo-aceno-1200.webp 1200w, fotos/joao-ciclismo-aceno-2011.webp 2011w" sizes="(max-width: 860px) 100vw, 50vw" width="1200" height="2133" alt="João acenando, de bicicleta, com o sol se pondo atrás">
@@ -275,9 +280,7 @@
     </div>
     <div class="goals" data-reveal-group>
       <div class="goal" data-reveal>
-        <img loading="lazy" decoding="async" src="fotos/joao-natacao-largada.webp" width="901" height="1600" alt="" style="object-position: 50% 30%;">
-        <h3 data-i18n="upcoming.card1.title">Troféu Brasil</h3>
-        <p data-i18n="upcoming.card1.date">13 de dezembro de 2026</p>
+        <img loading="lazy" decoding="async" src="fotos/joao-trofeu-brasil-natacao.webp" width="1066" height="1600" alt="" style="object-position: 50% 60%;">
       </div>
       <div class="goal" data-reveal>
         <img loading="lazy" decoding="async" src="fotos/joao-ciclismo-curva.webp" width="1064" height="1600" alt="" style="object-position: 55% 40%;">
@@ -299,6 +302,10 @@
       </div>
     </div>
     <div class="gallery-slider" id="gallerySlider" data-reveal>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-trofeu-brasil-podio.webp"><img loading="lazy" decoding="async" src="fotos/joao-trofeu-brasil-podio.webp" width="1074" height="1455" alt="João no lugar mais alto do pódio do Troféu Brasil de Triathlon"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-trofeu-brasil-ciclismo.webp"><img loading="lazy" decoding="async" src="fotos/joao-trofeu-brasil-ciclismo.webp" width="1066" height="1600" alt="João pedalando no Troféu Brasil, com murais de tucano e papagaio ao fundo"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-trofeu-brasil-transicao.webp"><img loading="lazy" decoding="async" src="fotos/joao-trofeu-brasil-transicao.webp" width="1066" height="1600" alt="João correndo com a bicicleta na transição do Troféu Brasil"></button>
+      <button type="button" class="gallery-item" data-lightbox="fotos/joao-trofeu-brasil-natacao.webp"><img loading="lazy" decoding="async" src="fotos/joao-trofeu-brasil-natacao.webp" width="1066" height="1600" alt="João saindo do mar na natação do Troféu Brasil"></button>
       <button type="button" class="gallery-item" data-lightbox="fotos/joao-ciclismo-grade-2400.webp"><img loading="lazy" decoding="async" src="fotos/joao-ciclismo-grade-1200.webp" width="1200" height="1800" alt="João pedalando junto à grade durante prova de ciclismo"></button>
       <button type="button" class="gallery-item" data-lightbox="fotos/joao-corrida-contraluz.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-contraluz.webp" width="1600" height="1066" alt="João correndo à beira do lago, contra a luz do fim de tarde"></button>
       <button type="button" class="gallery-item" data-lightbox="fotos/joao-corrida-cidade-1024.webp"><img loading="lazy" decoding="async" src="fotos/joao-corrida-cidade-1024.webp" width="1024" height="1536" alt="João correndo em prova de rua"></button>
@@ -320,8 +327,8 @@
     <h2 class="list-title" data-reveal data-i18n="kpis.title">Números</h2>
     <div class="kpi-grid" data-reveal>
       <div class="kpi"><span class="kpi-num" data-count="1">0</span><p data-i18n="kpis.k1">Título brasileiro</p></div>
-      <div class="kpi"><span class="kpi-num" data-count="6">0</span><p data-i18n="kpis.k2">Pódios</p></div>
-      <div class="kpi"><span class="kpi-num" data-count="3">0</span><p data-i18n="kpis.k3">Provas nacionais em 2026</p></div>
+      <div class="kpi"><span class="kpi-num" data-count="7">0</span><p data-i18n="kpis.k2">Pódios</p></div>
+      <div class="kpi"><span class="kpi-num" data-count="4">0</span><p data-i18n="kpis.k3">Provas nacionais em 2026</p></div>
       <div class="kpi"><span class="kpi-num" data-count="5">0</span><p data-i18n="kpis.k4">Anos no esporte</p></div>
     </div>
   </section>
@@ -464,7 +471,7 @@
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="script.js?v=45"></script>
+<script src="script.js?v=46"></script>
 <script type="module" src="hero-dist/hero.js?v=26"></script>
 </body>
 </html>
