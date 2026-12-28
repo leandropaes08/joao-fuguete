@@ -305,6 +305,9 @@ button { font: inherit; color: inherit; }
 
 /* ============ PRÓXIMA PROVA (contagem) ============ */
 .next-race { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 48px; padding-block: 88px; background: var(--stone); }
+/* contagem em papel, título em lilás claro: as duas faixas seguidas não se fundem e o campeão ganha cor própria */
+.next-race--upcoming { background: var(--paper); }
+.next-race--result { background: color-mix(in srgb, var(--chart-from) 24%, var(--paper)); --line: color-mix(in srgb, var(--ink) 20%, transparent); }
 .next-race-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .next-race-date { color: var(--ink-soft); }
 .next-race-head h2 { font-size: clamp(36px, 4vw, 64px); line-height: 1; letter-spacing: -0.02em; max-width: 12em; }
@@ -313,9 +316,23 @@ button { font: inherit; color: inherit; }
 .countdown-unit { padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
 .countdown-unit span { display: block; font-size: clamp(64px, 8vw, 136px); line-height: 0.85; letter-spacing: -0.025em; font-weight: 500; }
 .countdown-unit small { display: block; margin-top: 12px; font-size: 1rem; color: var(--ink-soft); }
-/* resultado: tempos com dois pontos não cabem em 4 colunas, então 2x2 e fonte menor */
-.countdown--result { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
-.countdown--result .countdown-unit span { font-size: clamp(40px, 5vw, 88px); }
+
+/* RESULTADO: tempo total grande, barra da prova proporcional ao tempo de cada trecho, detalhes alinhados embaixo */
+.result-total { justify-self: end; text-align: right; }
+.result-total-time { display: block; font-size: clamp(72px, 9vw, 152px); line-height: 0.85; letter-spacing: -0.035em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.result-total p { margin-top: 12px; font-size: 18px; }
+.result-race { grid-column: 1 / -1; margin-top: 16px; }
+.result-grid { display: grid; grid-template-columns: 1082fr 157fr 2185fr 91fr 1377fr; }
+.result-bar { gap: 2px; height: 16px; clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(0.33, 1, 0.68, 1) 0.2s; }
+.result-race.is-visible .result-bar { clip-path: inset(0 0 0 0); }
+.result-bar span { background: var(--ink); }
+/* sobre o fundo lilás, a transição escurece um pouco para não sumir */
+.result-bar .result-tr, .result-tr-key { background: color-mix(in srgb, var(--chart-from) 70%, var(--ink)); }
+.result-legs { list-style: none; margin: 0; padding: 0; }
+.result-legs li { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 0 0; font-size: 16px; line-height: 1.4; }
+.result-legs strong { font-size: clamp(32px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.025em; font-weight: 500; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.result-note { display: flex; align-items: center; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; }
+.result-tr-key { width: 12px; height: 12px; flex: none; }
 
 /* ============ GALERIA ============ */
 .gallery { background: var(--dark); color: var(--on-dark); padding-bottom: var(--section); }
@@ -498,7 +515,13 @@ a.gold-cell:hover .supporter-gold-hint { text-decoration: underline; text-underl
   .countdown { gap: 8px; }
   .countdown-unit span { font-size: clamp(46px, 15vw, 68px); }
   .countdown-unit small { margin-top: 8px; font-size: 0.875rem; }
-  .countdown--result .countdown-unit span { font-size: clamp(32px, 10vw, 48px); }
+  .result-total { justify-self: start; text-align: left; }
+  .result-bar { height: 12px; }
+  .result-legs { grid-template-columns: 1fr; }
+  .result-legs li[aria-hidden] { display: none; }
+  .result-legs li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .result-legs strong { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: 40px; }
+  .result-note { margin-top: 16px; padding-top: 0; border-top: 0; }
 
   .gallery-head { flex-direction: column; align-items: flex-start; }
   .gallery-item { height: 440px; }
@@ -529,6 +552,7 @@ a.gold-cell:hover .supporter-gold-hint { text-decoration: underline; text-underl
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  .result-bar { clip-path: none; transition: none; }
   .hero-photo, .goal img { animation: none; transition: none; transform: none; }
   .hero-content, .menu-sheet, .menu-links a, .menu-actions > * { animation: none; }
   .dumbbell-bar, .dumbbell-dot--to, .dumbbell-dot--to .dumbbell-val { transition: none; }

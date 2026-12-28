@@ -76,8 +76,8 @@ const sectionObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('main section[id]').forEach(el => sectionObserver.observe(el));
 
 // Countdown to next race
-// horário da largada ainda não informado: conta até o início do dia
-const NEXT_RACE = new Date('2026-12-13T00:00:00');
+// Brasileiro de Sprint: abertura do evento às 5h, horário de Fortaleza (sem horário de verão)
+const NEXT_RACE = new Date('2027-02-27T05:00:00-03:00');
 function updateCountdown() {
   const now = new Date();
   let diff = NEXT_RACE - now;
@@ -118,6 +118,28 @@ const statObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.5 });
 statEls.forEach(el => statObserver.observe(el));
+
+// Tempos do resultado contam até o valor final junto com a barra (1,6 s); o HTML já traz o valor final
+const fmtTime = t => {
+  const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+};
+const timeObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    timeObserver.unobserve(entry.target);
+    const el = entry.target, target = +el.dataset.time, start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / 1600, 1);
+      el.textContent = fmtTime(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}, { threshold: 0.5 });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('[data-time]').forEach(el => timeObserver.observe(el));
+}
 
 // TEMPORÁRIO: seletor de cor para o cliente escolher (roxo ou escuro)
 const themeButtons = document.querySelectorAll('[data-tema-opcao]');
@@ -352,11 +374,13 @@ const translations = {
     'hero.videoText': 'Acompanhe a jornada de perto,<br>treino a treino.',
     'hero.videoLink': 'Ver trajetória',
     'hero.inviteTitle': 'Campeão do Troféu Brasil',
-    'result.meta': '1º lugar na categoria 12 a 14 anos, distância Short, 13 de dezembro de 2026',
+    'result.meta': 'Short Distance',
     'result.total': 'Tempo total',
     'result.swim': 'Natação',
     'result.bike': 'Ciclismo',
     'result.run': 'Corrida',
+    'result.transitions': 'Transições: 2:37 e 1:31',
+    'result.barAria': 'Divisão do tempo: natação 18:02, transição 2:37, ciclismo 36:25, transição 1:31, corrida 22:57',
     'hero.inviteStatLabel': 'Provas disputadas',
     'hero.subtitle': 'Atleta de triatlo, {{age}} anos, determinação, disciplina e paixão pelo esporte, treino a treino, prova a prova.',
     'hero.ctaLink': 'Seja um apoiador',
@@ -365,6 +389,8 @@ const translations = {
     'hero.inviteStatPhotoAlt': 'João correndo à beira do lago durante prova',
     'nextRace.badgeAlt': 'Jogos Escolares Brasileiros (JEBS)',
 
+    'next.title': 'Próximo desafio: Brasileiro de Sprint',
+    'next.date': '27 de fevereiro de 2027, Praia do Cumbuco, Caucaia (CE), categoria Youth',
     'countdown.days': 'Dias',
     'countdown.hours': 'Horas',
     'countdown.min': 'Min',
@@ -491,7 +517,7 @@ const translations = {
 
     'supporters.eyebrow': 'Apoiadores',
     'kpis.title': 'Números',
-    'kpis.k1': 'Título brasileiro',
+    'kpis.k1': 'Títulos brasileiros',
     'kpis.k2': 'Pódios',
     'kpis.k3': 'Provas nacionais em 2026',
     'kpis.k4': 'Anos no esporte',
@@ -563,11 +589,13 @@ const translations = {
     'hero.videoText': 'Follow the journey up close,<br>workout by workout.',
     'hero.videoLink': 'See the journey',
     'hero.inviteTitle': 'Troféu Brasil champion',
-    'result.meta': '1st place in the 12 to 14 age group, Short distance, December 13, 2026',
+    'result.meta': 'Short Distance',
     'result.total': 'Total time',
     'result.swim': 'Swim',
     'result.bike': 'Bike',
     'result.run': 'Run',
+    'result.transitions': 'Transitions: 2:37 and 1:31',
+    'result.barAria': 'Time split: swim 18:02, transition 2:37, bike 36:25, transition 1:31, run 22:57',
     'hero.inviteStatLabel': 'Races completed',
     'hero.subtitle': 'Triathlon athlete, {{age}} years old, determination, discipline and passion for the sport, workout by workout, race by race.',
     'hero.ctaLink': 'Become a supporter',
@@ -576,6 +604,8 @@ const translations = {
     'hero.inviteStatPhotoAlt': 'João running along the lake during a race',
     'nextRace.badgeAlt': 'Brazilian School Games (JEBS)',
 
+    'next.title': 'Next challenge: Brazilian Sprint Championship',
+    'next.date': 'February 27, 2027, Cumbuco Beach, Caucaia (CE), Youth category',
     'countdown.days': 'Days',
     'countdown.hours': 'Hours',
     'countdown.min': 'Min',
@@ -702,7 +732,7 @@ const translations = {
 
     'supporters.eyebrow': 'Supporters',
     'kpis.title': 'Numbers',
-    'kpis.k1': 'Brazilian title',
+    'kpis.k1': 'Brazilian titles',
     'kpis.k2': 'Podiums',
     'kpis.k3': 'National races in 2026',
     'kpis.k4': 'Years in the sport',

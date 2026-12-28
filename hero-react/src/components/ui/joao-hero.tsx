@@ -46,24 +46,15 @@ export const JoaoHero = () => {
       </figure>
 
       <div className="@container relative isolate mt-auto flex flex-col gap-6 bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_45%,transparent)] px-4 pt-24 pb-6 sm:px-6 lg:order-1 lg:mt-0 lg:overflow-hidden lg:bg-none lg:justify-end lg:gap-10 lg:px-12 lg:pt-32 lg:pb-12">
-        {/* Fundo no computador, no clima de pôster: o João correndo em preto e branco, borrado e com grão, sob uma cruz bem fina. */}
+        {/* Fundo no computador, no clima de pôster: o João correndo em preto e branco, borrado e com grão.
+            A coluna é mais larga que a foto em pé, então ela corta em cima e embaixo: ancora no topo para a cabeça
+            nunca sair da tela, e o corte fica todo nas pernas. */}
         <img
           src="fotos/hero-fundo-corrida.webp"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden h-full w-full object-cover object-[50%_40%] opacity-20 mix-blend-luminosity lg:block"
+          className="absolute inset-0 -z-10 hidden h-full w-full object-cover object-[50%_0%] opacity-20 mix-blend-luminosity lg:block"
         />
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden h-full w-full text-white/12 lg:block"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-        >
-          <path d="M0 50H100M50 0V100" vectorEffect="non-scaling-stroke" />
-        </svg>
 
         {/* Nome ocupa a largura toda da coluna: "Fuguete" mede 3,2em em Inter Tight, 30cqi preencheria; 22cqi deixa folga. */}
         <h1 className="m-0 font-['Inter_Tight',sans-serif] text-[22cqi] leading-[0.88] font-normal text-[color-mix(in_srgb,var(--on-dark)_78%,transparent)] tracking-[-0.045em]">
@@ -91,9 +82,9 @@ export const JoaoHero = () => {
           />
         </div>
 
-        {/* Informação real no lugar de slogan: a próxima prova, a mesma da contagem regressiva logo abaixo. */}
+        {/* Informação real no lugar de slogan: o último resultado, o mesmo da seção logo abaixo da contagem. */}
         <a
-          href="#proxima"
+          href="#resultado"
           className="mt-6 hidden items-baseline justify-between gap-6 border-t border-white/15 pt-5 text-base text-[var(--on-dark)] no-underline lg:flex"
         >
           <span data-i18n="hero.nextLabel">Próximo desafio</span>
